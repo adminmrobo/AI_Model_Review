@@ -1,0 +1,33 @@
+{
+ "title": "3-5 텍스트 — 글자가 숫자 벡터가 되기까지 | 딥러닝 A to Z",
+ "number": "05",
+ "series": "AI Model Review — 초파리 연구실의 딥러닝 A to Z",
+ "date": "2026-11-24",
+ "version": "1.1",
+ "creator": [
+  {
+   "name": "안상선",
+   "role": "author"
+  }
+ ],
+ "contributor": [
+  {
+   "name": "AI 보조 제작",
+   "role": "assistant"
+  }
+ ],
+ "about": [
+  "lab:concept/embedding",
+  "lab:concept/positional-encoding",
+  "lab:concept/vector",
+  "lab:concept/prompt",
+  "lab:concept/language-model"
+ ],
+ "basedOn": [],
+ "educationalLevel": "입문~중급",
+ "license": "",
+ "url": "https://adminmrobo.github.io/AI_Model_Review/3-5_text.html",
+ "registry": "KG_00_registry 0.3",
+ "seeAlso": "",
+ "suggestedCitation": "안상선 (2026). 3-5 텍스트 — 글자가 숫자 벡터가 되기까지 | 딥러닝 A to Z. AI Model Review — 초파리 연구실의 딥러닝 A to Z, v1.1."
+}

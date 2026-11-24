@@ -1,0 +1,445 @@
+{
+ "version": "1.0",
+ "page": "3-5_text",
+ "nodes": [
+  {
+   "id": "lab:concept/embedding",
+   "type": "Concept",
+   "label": {
+    "ko": "임베딩",
+    "en": "embedding"
+   },
+   "page": "3-5_text",
+   "anchor": "#embed",
+   "level": 2,
+   "status": "known",
+   "confidence": "medium",
+   "coverage": "explained",
+   "domain": [
+    "data",
+    "geom",
+    "math"
+   ],
+   "match": [],
+   "auto": "autokg-2026-11-24",
+   "definition": {
+    "ko": "그림·글을 의미가 담긴 짧은 숫자 묶음으로 바꾼 것."
+   }
+  },
+  {
+   "id": "lab:concept/positional-encoding",
+   "type": "Concept",
+   "label": {
+    "ko": "위치 정보",
+    "en": "Positional encoding"
+   },
+   "page": "3-5_text",
+   "anchor": "#order",
+   "level": 2,
+   "status": "known",
+   "confidence": "medium",
+   "coverage": "explained",
+   "domain": [
+    "ai",
+    "dl",
+    "llm"
+   ],
+   "match": [],
+   "auto": "autokg-2026-11-24"
+  },
+  {
+   "id": "lab:concept/vector",
+   "type": "Concept",
+   "label": {
+    "ko": "벡터",
+    "en": "Vector"
+   },
+   "page": "3-5_text",
+   "anchor": "#series",
+   "level": 2,
+   "status": "known",
+   "confidence": "medium",
+   "coverage": "explained",
+   "domain": [
+    "math",
+    "dl"
+   ],
+   "match": [],
+   "auto": "autokg-2026-11-24",
+   "definition": {
+    "ko": "숫자 한 줄. 데이터 한 행, 가중치, 임베딩"
+   }
+  },
+  {
+   "id": "lab:concept/prompt",
+   "type": "Concept",
+   "label": {
+    "ko": "프롬프트",
+    "en": "prompt"
+   },
+   "page": "3-5_text",
+   "anchor": "#prompt",
+   "level": 2,
+   "status": "known",
+   "confidence": "medium",
+   "coverage": "explained",
+   "domain": [
+    "dl",
+    "ai",
+    "llm"
+   ],
+   "match": [],
+   "auto": "autokg-2026-11-24",
+   "definition": {
+    "ko": "AI에게 무엇을 만들지 알려 주는 글."
+   }
+  },
+  {
+   "id": "lab:concept/language-model",
+   "type": "Concept",
+   "label": {
+    "ko": "언어 모델",
+    "en": "language model"
+   },
+   "page": "3-5_text",
+   "anchor": "#insE",
+   "level": 2,
+   "status": "known",
+   "confidence": "medium",
+   "coverage": "explained",
+   "domain": [
+    "dl",
+    "ai",
+    "llm"
+   ],
+   "match": [],
+   "auto": "autokg-2026-11-24",
+   "definition": {
+    "ko": "단어의 순서(시퀀스)에 확률을 할당하는 모델. 다음 단어 예측과 문장의 그럴듯함 판정에 쓴다."
+   }
+  },
+  {
+   "id": "lab:concept/time-series",
+   "type": "Concept",
+   "label": {
+    "ko": "시계열",
+    "en": "time series"
+   },
+   "page": "3-5_text",
+   "anchor": "#author",
+   "level": 2,
+   "status": "known",
+   "confidence": "medium",
+   "coverage": "explained",
+   "domain": [
+    "stats",
+    "biz",
+    "fin"
+   ],
+   "match": [],
+   "auto": "autokg-2026-11-24",
+   "definition": {
+    "ko": "시간 순서대로 쌓인 측정값."
+   }
+  },
+  {
+   "id": "lab:term/transformer",
+   "type": "Concept",
+   "label": {
+    "ko": "트랜스포머",
+    "en": "Transformer"
+   },
+   "page": "3-5_text",
+   "anchor": "#series",
+   "level": 2,
+   "status": "known",
+   "confidence": "medium",
+   "coverage": "explained",
+   "domain": [
+    "ai",
+    "dl",
+    "llm"
+   ],
+   "match": [],
+   "auto": "autokg-2026-11-24",
+   "definition": {
+    "ko": "어텐션으로 문장의 모든 단어를 한 번에 보고 관계를 계산하는 신경망 구조(8회차)."
+   }
+  },
+  {
+   "id": "lab:concept/inductive",
+   "type": "Concept",
+   "label": {
+    "ko": "데이터 과학(귀납)",
+    "en": "inductive data science"
+   },
+   "page": "3-5_text",
+   "anchor": "#author",
+   "level": 2,
+   "status": "known",
+   "confidence": "medium",
+   "coverage": "mentioned",
+   "domain": [
+    "dl",
+    "stats",
+    "biz"
+   ],
+   "match": [],
+   "auto": "autokg-2026-11-24",
+   "definition": {
+    "ko": "데이터를 탐색해 패턴을 찾고 가설을 끌어내는 방식. 데이터 과학의 특징."
+   }
+  },
+  {
+   "id": "lab:bio/mushroom-body",
+   "type": "BioAnalogue",
+   "label": {
+    "ko": "버섯체",
+    "en": "Mushroom body"
+   },
+   "page": "3-5_text",
+   "anchor": "#analogy",
+   "level": 2,
+   "status": "known",
+   "confidence": "medium",
+   "coverage": "mentioned",
+   "domain": [
+    "ai",
+    "neuro",
+    "dl"
+   ],
+   "match": [],
+   "auto": "autokg-2026-11-24",
+   "definition": {
+    "ko": "많은 입력을 모아 더하고 문턱을 넘으면 신호를 낸다. 단, 진짜 뉴런은 스파이크로 일한다."
+   }
+  },
+  {
+   "id": "lab:topic/embedding-space",
+   "type": "Topic",
+   "label": {
+    "ko": "임베딩 공간",
+    "en": "Embedding space"
+   },
+   "page": "3-5_text",
+   "anchor": "#kg",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "domain": [
+    "ai"
+   ],
+   "match": []
+  },
+  {
+   "id": "lab:topic/positional-encoding",
+   "type": "Topic",
+   "label": {
+    "ko": "위치 인코딩",
+    "en": "Positional encoding"
+   },
+   "page": "3-5_text",
+   "anchor": "#kg",
+   "level": 4,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "domain": [
+    "ai"
+   ],
+   "match": []
+  },
+  {
+   "id": "lab:topic/vector-spaces",
+   "type": "Topic",
+   "label": {
+    "ko": "벡터공간",
+    "en": "Vector spaces"
+   },
+   "page": "3-5_text",
+   "anchor": "#kg",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "domain": [
+    "math"
+   ],
+   "match": []
+  },
+  {
+   "id": "lab:topic/prompting",
+   "type": "Topic",
+   "label": {
+    "ko": "프롬프팅",
+    "en": "Prompting"
+   },
+   "page": "3-5_text",
+   "anchor": "#kg",
+   "level": 4,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "domain": [
+    "ai"
+   ],
+   "match": []
+  },
+  {
+   "id": "lab:topic/pretrained-lm",
+   "type": "Topic",
+   "label": {
+    "ko": "사전학습 언어 모델",
+    "en": "Pretrained language models"
+   },
+   "page": "3-5_text",
+   "anchor": "#kg",
+   "level": 4,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "domain": [
+    "ai"
+   ],
+   "match": []
+  },
+  {
+   "id": "lab:topic/time-series",
+   "type": "Topic",
+   "label": {
+    "ko": "시계열 예측",
+    "en": "Time-series forecasting"
+   },
+   "page": "3-5_text",
+   "anchor": "#kg",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "domain": [
+    "ai"
+   ],
+   "match": []
+  },
+  {
+   "id": "lab:topic/transformer",
+   "type": "Topic",
+   "label": {
+    "ko": "트랜스포머",
+    "en": "Transformer"
+   },
+   "page": "3-5_text",
+   "anchor": "#kg",
+   "level": 4,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "domain": [
+    "ai"
+   ],
+   "match": []
+  },
+  {
+   "id": "lab:topic/deduction-induction-abduction",
+   "type": "Topic",
+   "label": {
+    "ko": "연역·귀납·가추",
+    "en": "Deduction, induction and abduction"
+   },
+   "page": "3-5_text",
+   "anchor": "#kg",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "domain": [
+    "logic"
+   ],
+   "match": []
+  },
+  {
+   "id": "lab:topic/learning-memory-circuits",
+   "type": "Topic",
+   "label": {
+    "ko": "학습·기억 회로",
+    "en": "Learning and memory circuits"
+   },
+   "page": "3-5_text",
+   "anchor": "#kg",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "domain": [
+    "ai"
+   ],
+   "match": []
+  }
+ ],
+ "edges": [
+  {
+   "s": "lab:concept/embedding",
+   "p": "lab:broader",
+   "o": "lab:topic/embedding-space",
+   "anchor": "#embed",
+   "confidence": "medium"
+  },
+  {
+   "s": "lab:concept/positional-encoding",
+   "p": "lab:broader",
+   "o": "lab:topic/positional-encoding",
+   "anchor": "#order",
+   "confidence": "medium"
+  },
+  {
+   "s": "lab:concept/vector",
+   "p": "lab:broader",
+   "o": "lab:topic/vector-spaces",
+   "anchor": "#series",
+   "confidence": "medium"
+  },
+  {
+   "s": "lab:concept/prompt",
+   "p": "lab:broader",
+   "o": "lab:topic/prompting",
+   "anchor": "#prompt",
+   "confidence": "medium"
+  },
+  {
+   "s": "lab:concept/language-model",
+   "p": "lab:broader",
+   "o": "lab:topic/pretrained-lm",
+   "anchor": "#insE",
+   "confidence": "medium"
+  },
+  {
+   "s": "lab:concept/time-series",
+   "p": "lab:broader",
+   "o": "lab:topic/time-series",
+   "anchor": "#author",
+   "confidence": "medium"
+  },
+  {
+   "s": "lab:term/transformer",
+   "p": "lab:broader",
+   "o": "lab:topic/transformer",
+   "anchor": "#series",
+   "confidence": "medium"
+  },
+  {
+   "s": "lab:concept/inductive",
+   "p": "lab:broader",
+   "o": "lab:topic/deduction-induction-abduction",
+   "anchor": "#author",
+   "confidence": "medium"
+  },
+  {
+   "s": "lab:bio/mushroom-body",
+   "p": "lab:broader",
+   "o": "lab:topic/learning-memory-circuits",
+   "anchor": "#analogy",
+   "confidence": "medium"
+  }
+ ]
+}

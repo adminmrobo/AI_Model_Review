@@ -1,0 +1,33 @@
+{
+ "title": "3-6 시계열·주가 — 기준선부터 이겨 보기 | 딥러닝 A to Z",
+ "number": "06",
+ "series": "AI Model Review — 초파리 연구실의 딥러닝 A to Z",
+ "date": "2026-11-24",
+ "version": "1.1",
+ "creator": [
+  {
+   "name": "안상선",
+   "role": "author"
+  }
+ ],
+ "contributor": [
+  {
+   "name": "AI 보조 제작",
+   "role": "assistant"
+  }
+ ],
+ "about": [
+  "lab:method/lstm",
+  "lab:concept/overfitting",
+  "lab:concept/time-series",
+  "lab:method/regularization",
+  "lab:concept/prompt"
+ ],
+ "basedOn": [],
+ "educationalLevel": "입문~중급",
+ "license": "",
+ "url": "https://adminmrobo.github.io/AI_Model_Review/3-6_timeseries_stock.html",
+ "registry": "KG_00_registry 0.3",
+ "seeAlso": "",
+ "suggestedCitation": "안상선 (2026). 3-6 시계열·주가 — 기준선부터 이겨 보기 | 딥러닝 A to Z. AI Model Review — 초파리 연구실의 딥러닝 A to Z, v1.1."
+}

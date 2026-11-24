@@ -1,0 +1,33 @@
+{
+ "title": "3-8 어텐션·트랜스포머 — 기억 대신 다시 찾아본다 | 딥러닝 A to Z",
+ "number": "08",
+ "series": "AI Model Review — 초파리 연구실의 딥러닝 A to Z",
+ "date": "2026-11-24",
+ "version": "1.1",
+ "creator": [
+  {
+   "name": "안상선",
+   "role": "author"
+  }
+ ],
+ "contributor": [
+  {
+   "name": "AI 보조 제작",
+   "role": "assistant"
+  }
+ ],
+ "about": [
+  "lab:term/transformer",
+  "lab:concept/vector",
+  "lab:method/encoder",
+  "lab:method/self-attention",
+  "lab:method/gpt"
+ ],
+ "basedOn": [],
+ "educationalLevel": "입문~중급",
+ "license": "",
+ "url": "https://adminmrobo.github.io/AI_Model_Review/3-8_attention_transformer.html",
+ "registry": "KG_00_registry 0.3",
+ "seeAlso": "",
+ "suggestedCitation": "안상선 (2026). 3-8 어텐션·트랜스포머 — 기억 대신 다시 찾아본다 | 딥러닝 A to Z. AI Model Review — 초파리 연구실의 딥러닝 A to Z, v1.1."
+}
