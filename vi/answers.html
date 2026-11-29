@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><link rel="alternate" hreflang="ko" href="../answers.html"><link rel="alternate" hreflang="en" href="../en/answers.html"><link rel="alternate" hreflang="zh-CN" href="../zh/answers.html"><link rel="alternate" hreflang="ja" href="../ja/answers.html"><link rel="alternate" hreflang="uz" href="../uz/answers.html"><link rel="alternate" hreflang="ru" href="../ru/answers.html"><script>(function(){var L=["ko","en","zh","ja","uz","ru","vi"],cur="vi",f="answers.html",w=null,q=location.search.match(/[?&]lang=([a-z]{2})/);try{if(q&&L.indexOf(q[1])>=0)localStorage.setItem("amr-lang",q[1]);w=localStorage.getItem("amr-lang");}catch(e){}if(q&&L.indexOf(q[1])>=0)w=q[1];if(!w&&cur==="ko"){var n=navigator.languages||[navigator.language||""];for(var i=0;i<n.length;i++){var c=String(n[i]).toLowerCase().slice(0,2);if(L.indexOf(c)>=0){w=c;break;}}}if(!w||w===cur||L.indexOf(w)<0||(cur!=="ko"&&!q))return;var up=cur==="ko"?"":"../";location.replace(up+(w==="ko"?"":w+"/")+f+location.hash);})();</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Đáp án dành cho giáo viên — Deep Learning A to Z | AI Model Review</title>
+<meta name="description" content="Tiêu chí chấm điểm cho câu hỏi kiểm tra các bài 3-1 đến 3-8 của Deep Learning A to Z và đáp án mẫu cho bài tập Colab.">
+<meta name="author" content="Ahn Sangsun">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css" rel="stylesheet">
+<style>
+:root{--night:#1b1533;--deep:#120e24;--panel:#261e45;--line:#3d3170;--text:#efe9ff;--muted:#b5abd6;--violet:#b07cff;--pink:#ff86b8;--cyan:#57d0dc;--amber:#ffc65c;--pix:"Galmuri11","IBM Plex Sans KR",sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--night);color:var(--text);font-family:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-size:16px;line-height:1.75}
+a{color:var(--cyan)}:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+.wrap{max-width:900px;margin:0 auto;padding:0 20px}
+header{background:var(--deep);border-bottom:4px solid var(--line);padding:36px 0 26px}
+header h1{font-family:var(--pix);font-weight:400;font-size:clamp(24px,3.4vw,34px);margin:0 0 6px;text-shadow:3px 3px 0 #5a2fa8}
+header p{margin:0;color:var(--muted)}
+.notice{margin-top:14px;background:var(--panel);border-left:4px solid var(--amber);padding:10px 14px;font-size:15px}
+nav.top{position:sticky;top:0;z-index:5;background:rgba(27,21,51,.96);border-bottom:2px solid var(--line)}
+nav.top .wrap{display:flex;flex-wrap:wrap;gap:6px;padding:10px 20px}
+nav.top a{font-family:var(--pix);font-size:13px;text-decoration:none;color:var(--text);border:2px solid var(--line);padding:4px 8px;background:var(--panel)}
+nav.top a:hover{border-color:var(--cyan)} nav.top a.home{border-color:var(--violet)}
+.ans{padding:40px 0 10px;border-bottom:2px dashed var(--line)}
+.ans h2{font-family:var(--pix);font-weight:400;font-size:24px;margin:0 0 4px;display:flex;gap:12px;align-items:center}
+.ans h2 .no{border:3px solid var(--violet);padding:2px 8px;font-size:17px}
+.ans h3{font-size:18px;color:var(--amber);margin:26px 0 8px}
+.ans .back{margin:0 0 6px;font-size:14px}
+.ans li{margin:3px 0}.ans ul,.ans ol{padding-left:22px}
+.ans table{border-collapse:collapse;margin:10px 0;font-size:15px;display:block;overflow-x:auto}
+.ans th,.ans td{border:1px solid var(--line);padding:6px 10px;text-align:left}.ans th{background:var(--panel)}
+code{background:var(--panel);padding:1px 5px;border-radius:3px;font-size:.92em}
+footer{margin-top:40px;padding:26px 0 44px;background:var(--deep);border-top:4px solid var(--line);color:var(--muted);font-size:14px}
+footer b{color:var(--text)}
+</style>
+<style id="cc-style">.cc{margin-top:14px;padding-top:12px;border-top:1px solid rgba(181,171,214,.3);font-size:13px;line-height:1.7}.cc .ccb{display:inline-block;border:2px solid currentColor;border-radius:3px;padding:0 5px;margin-right:4px;font-weight:700;font-size:11.5px;letter-spacing:.02em}.cc a{color:inherit}</style>
+<style>.lang-pick{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:55;font:600 14px/1.2 system-ui,sans-serif}.lang-pick>button{display:flex;gap:6px;align-items:center;background:#25283a;color:#eceaf3;border:1px solid #4a4f6e;border-radius:999px;padding:9px 14px;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.4);font:inherit}.lang-pick>button:hover{border-color:#f1b646}.lang-pick ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;background:#1c1e2d;border:1px solid #4a4f6e;border-radius:12px;min-width:150px;box-shadow:0 10px 30px rgba(0,0,0,.5)}.lang-pick ul[hidden]{display:none}.lang-pick a{display:block;padding:8px 12px;border-radius:8px;color:#eceaf3;text-decoration:none}.lang-pick a:hover,.lang-pick a:focus-visible{background:#25283a}.lang-pick a[aria-current]{color:#f1b646}@media print{.lang-pick{display:none}}</style><style>.lang-nav{flex:none;margin-left:auto;display:flex;align-items:center;gap:6px;padding:0 0 0 26px;position:sticky;right:0;background:linear-gradient(to right,rgba(19,20,31,0),#13141f 22px);font:500 14px/1.2 system-ui,sans-serif;color:#9d9bb8}.lang-nav.wrapnav{position:static;background:none;padding:0}.lang-nav select{color-scheme:dark;background:#25283a;color:#eceaf3;border:1px solid #4a4f6e;border-radius:6px;padding:5px 8px;font:inherit;cursor:pointer;max-width:9.5em}.lang-nav select:hover,.lang-nav select:focus-visible{border-color:#f1b646;outline:none}.lang-bar{position:sticky;top:0;z-index:40;background:rgba(19,16,38,.92);backdrop-filter:blur(8px);border-bottom:1px solid #3b3366;padding:6px max(14px,env(safe-area-inset-right,0px)) 6px max(14px,env(safe-area-inset-left,0px));padding-top:calc(6px + env(safe-area-inset-top,0px))}.lang-bar ul{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:2px 4px;margin:0;padding:0;list-style:none;font:500 14px/1.2 system-ui,sans-serif}.lang-bar .gl{color:#9d9bb8;margin-right:4px}.lang-bar a{display:block;padding:5px 10px;border-radius:999px;color:#cfcbe6;text-decoration:none}.lang-bar a:hover{background:#2a2450;color:#fff}.lang-bar a[aria-current]{background:#f1b646;color:#1a1530;font-weight:700}@media print{.lang-nav,.lang-bar{display:none}}</style><!-- lab-kg:head -->
+<meta name="citation_title" content="Đáp án dành cho giáo viên — Deep Learning A to Z | AI Model Review">
+<meta name="dc.title" content="Đáp án dành cho giáo viên — Deep Learning A to Z | AI Model Review">
+<meta name="dc.date" content="2026-11-24">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="AI Model Review — Deep Learning A to Z từ phòng thí nghiệm Ruồi giấm">
+<!-- /lab-kg:head -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans",system-ui,sans-serif}</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>Đáp án dành cho giáo viên</h1>
+  <p>Tiêu chí chấm điểm cho câu hỏi kiểm tra các bài 3-1 đến 3-8 của Deep Learning A to Z và đáp án mẫu cho bài tập Colab</p>
+  <p class="notice">Người học hãy tự làm câu hỏi kiểm tra của mỗi bài trước khi đối chiếu. Kết quả chạy bài tập có thể hơi khác tùy môi trường, nên giảng viên nên chạy thử một lần trước giờ học để kiểm tra các con số.</p>
+</div></header>
+<nav class="top" aria-label="Đi tới bài"><div class="wrap"><a class="home" href="index.html">Trang chủ</a><a href="#a3-1">3-1 AI hoạt động thế nào</a><a href="#a3-2">3-2 Các thành phần của mạng nơ-ron</a><a href="#a3-3">3-3 Ảnh và CNN</a><a href="#a3-4">3-4 Âm thanh</a><a href="#a3-5">3-5 Văn bản</a><a href="#a3-6">3-6 Chuỗi thời gian·Giá cổ phiếu</a><a href="#a3-7">3-7 Mô hình chuỗi</a><a href="#a3-8">3-8 Attention·Transformer</a><label class="lang-nav wrapnav"><span aria-hidden="true">🌐</span><select aria-label="Ngôn ngữ"><option value="answers.html" data-l="ko" lang="ko" selected>한국어</option><option value="en/answers.html" data-l="en" lang="en">English</option><option value="zh/answers.html" data-l="zh" lang="zh-CN">中文</option><option value="ja/answers.html" data-l="ja" lang="ja">日本語</option><option value="uz/answers.html" data-l="uz" lang="uz">Oʻzbekcha</option><option value="ru/answers.html" data-l="ru" lang="ru">Русский</option></select></label></div></nav>
+<main class="wrap">
+<section class="ans" id="a3-1"><h2><span class="no">3-1</span>AI hoạt động thế nào</h2><p class="back"><a href="3-1_how_ai_works.html#teach">Quay lại mục Mẹo cho giáo viên của trang 3-1</a></p><h3>Đáp án và tiêu chí chấm điểm câu hỏi kiểm tra</h3>
+<p><strong>Q1. Dùng từ "đặc trưng" để phân biệt học máy và học sâu, mỗi cái trong một câu.</strong></p>
+<ul>
+<li>Đáp án mẫu: Học máy (cách truyền thống) con người xác định đặc trưng, còn máy học trọng số nhân với từng đặc trưng. Học sâu thì máy học cả đặc trưng từ dữ liệu gốc.</li>
+<li>Chấm điểm (3 điểm)<ul>
+<li>2 điểm: phân biệt hai cách bằng việc "ai xác định đặc trưng".</li>
+<li>1 điểm: nêu mối quan hệ rằng học sâu cũng là một nhánh của học máy, hoặc đưa ví dụ (3 trọng số so với 1.741 trọng số).</li>
+</ul>
+</li>
+<li>Trừ điểm: viết "học sâu thì con người không làm gì cả" bị trừ 1 điểm. Con người vẫn xác định dữ liệu và cấu trúc mô hình.</li>
+</ul>
+<p><strong>Q2. Đặc trưng A có dữ liệu học "ánh sáng tối dần" mà vẫn sai ở cảnh đó. Vì sao?</strong></p>
+<ul>
+<li>Đáp án mẫu: Khi chuyển sang đặc trưng A (thay đổi diện tích, dịch chuyển tâm), cảnh ánh sáng trở thành điểm "diện tích tăng mạnh nhưng tâm không đổi". Điểm này nằm ở phía của trường hợp đang đến gần, xa hơn. Một đường thẳng không thể tách nó khỏi trường hợp đang đến gần. Vì thông tin đã mất ngay khi giảm xuống 2 số, nên dù thêm dữ liệu cũng không sửa được.</li>
+<li>Chấm điểm (3 điểm)<ul>
+<li>1 điểm: trên mặt phẳng đặc trưng, cảnh ánh sáng nằm về phía đang đến gần.</li>
+<li>1 điểm: một đường thẳng (bộ phân loại tuyến tính) không thể tách được.</li>
+<li>1 điểm: thông tin đã mất ở bước tạo đặc trưng. Không phải thêm dữ liệu mà phải đổi đặc trưng.</li>
+</ul>
+</li>
+</ul>
+<p><strong>Q3. Trong các giác quan của con người, giác quan nào đi thẳng tới vỏ não mà không qua đồi thị?</strong></p>
+<ul>
+<li>Đáp án: khứu giác (biểu mô khứu → hành khứu → vỏ khứu hình củ hành). 1 điểm.</li>
+<li>Điểm cộng: đường từ vỏ khứu hình củ hành sang vỏ quỹ đạo trước trán cũng có con đường đi qua đồi thị (Sela và cộng sự, 2009).</li>
+</ul>
+<p><strong>Q4. LPLC2 của ruồi giấm và đặc trưng B ở mục 3 giống nhau ở điểm nào?</strong></p>
+<ul>
+<li>Đáp án mẫu: Cả hai đều phân biệt "vật thể lớn dần ra mọi phía" với "chỉ đơn thuần tối đi". LPLC2 không phản ứng với việc tối đi mà không có chuyển động (Klapoetke và cộng sự, 2017). Điểm khác là cách hình thành: đặc trưng B do con người thiết kế, còn LPLC2 là mạch hình thành trong quá trình phát triển.</li>
+<li>Chấm điểm (2 điểm): điểm giống nhau 1 điểm, điểm khác nhau 1 điểm.</li>
+</ul>
+<p><strong>Q5. "Dữ liệu học đạt độ chính xác 100% nên chắc chắn cũng sẽ tốt ở thực tế" là phán đoán sai ở đâu?</strong></p>
+<ul>
+<li>Đáp án mẫu: Khi gặp tình huống không có trong dữ liệu học, mô hình có thể sai. Ví dụ là "không có thay đổi ánh sáng" ở mục 4. Hàm mất mát học đã giảm xuống 0,011, nhưng cảnh ánh sáng chỉ đúng 0/20. Với những cảnh đó, mô hình còn tự tin 0,99 rằng "hãy tránh". Cần đo năng lực bằng dữ liệu kiểm tra chưa từng thấy, và kiểm tra xem các tình huống sẽ gặp ở thực tế có nằm trong dữ liệu học hay không.</li>
+<li>Chấm điểm (3 điểm)<ul>
+<li>1 điểm: phân biệt thành tích khi học và hiệu năng thực tế.</li>
+<li>1 điểm: nêu nguyên nhân là tình huống không có trong dữ liệu.</li>
+<li>1 điểm: đưa ra ít nhất một biện pháp (dữ liệu kiểm tra, thu thập dữ liệu thực tế, giám sát).</li>
+</ul>
+</li>
+</ul>
+<h3>Đáp án mẫu bài tập Colab</h3>
+<p><strong>Bài tập cơ bản: thêm "tiến đến nghiêng"</strong></p>
+<ul>
+<li>Thêm một loại mới vào <code>make_episode</code> của Mã 1. Ví dụ: bóng đổ lớn dần đồng thời tâm dịch chuyển 3–5 ô. Nhãn đúng đặt là 1 (phải tránh).</li>
+<li>Kết quả dự kiến<ul>
+<li>Đặc trưng A: khi tâm dịch chuyển lớn, dễ bị phân loại vào nhóm "đi qua". Độ chính xác có khả năng giảm.</li>
+<li>Đặc trưng B: viền dài hơn nên phần lớn vẫn đúng.</li>
+<li>Mạng nơ-ron: nếu dữ liệu học có cảnh này thì đúng, không có thì một phần sai.</li>
+</ul>
+</li>
+<li>Điểm chấm<ul>
+<li>Có bảng kết quả.</li>
+<li>Giải thích lý do bằng "thông tin mà đặc trưng giữ lại" và "tình huống mà dữ liệu chứa".</li>
+<li>Con số thực tế tùy hạt giống ngẫu nhiên, nên chấm phần diễn giải chứ không chấm con số.</li>
+</ul>
+</li>
+</ul>
+<p><strong>Bài tập thử thách: dữ liệu công việc của bạn</strong></p>
+<ul>
+<li>Bài làm tốt có những điều sau.<ul>
+<li>Có 3 đặc trưng và căn cứ của chúng (kiến thức nghiệp vụ).</li>
+<li>Có biểu đồ so sánh theo số ví dụ học.</li>
+<li>Đưa ra kết luận theo lượng dữ liệu, ví dụ "ít ví dụ thì dùng cách đặc trưng, đủ nhiều thì dùng mạng nơ-ron".</li>
+<li>Dữ liệu kiểm tra chỉ được dùng một lần ở cuối.</li>
+</ul>
+</li>
+<li>Lỗi thường gặp<ul>
+<li>Khi tính đặc trưng lẫn thông tin dữ liệu kiểm tra (rò rỉ dữ liệu).</li>
+<li>Chỉ nhìn độ chính xác mà không xem độ chính xác dương và độ phủ (với dữ liệu mất cân bằng, xem mục 9 của 3-2).</li>
+</ul>
+</li>
+</ul>
+<h3>Câu hỏi thường gặp trong lớp</h3>
+<ul>
+<li><strong>"Vậy học sâu có tệ hơn học máy không?"</strong><ul>
+<li>Không. Tùy vào bài toán và lượng dữ liệu.</li>
+<li>Với dữ liệu như ảnh, âm thanh, văn bản, khó nói ra đặc trưng bằng lời, học sâu mạnh hơn hẳn.</li>
+<li>Các cảnh trong trang này được làm đơn giản có chủ đích nên con người dễ nghĩ ra đặc trưng tốt.</li>
+</ul>
+</li>
+<li><strong>"Não người cũng lan truyền ngược à?"</strong><ul>
+<li>Chưa được xác nhận. Đây là giả thuyết đang được nghiên cứu rằng cùng một việc có thể làm theo cách khác (Lillicrap và cộng sự, 2020).</li>
+</ul>
+</li>
+<li><strong>"Tại sao số trên trình duyệt và trên Colab hơi khác nhau?"</strong><ul>
+<li>Hai môi trường dùng bộ sinh số ngẫu nhiên khác nhau nên các cảnh hơi khác nhau.</li>
+<li>Độ chính xác của đặc trưng A: 86,9% trên trình duyệt (bỏ sót 1 trường hợp đang đến gần), 87,5% trên Colab.</li>
+<li>Kết luận vẫn giống nhau: cảnh ánh sáng sai hết ở cả hai môi trường.</li>
+</ul>
+</li>
+</ul></section>
+<section class="ans" id="a3-2"><h2><span class="no">3-2</span>Các thành phần của mạng nơ-ron</h2><p class="back"><a href="3-2_building_blocks.html#teach">Quay lại mục Mẹo cho giáo viên của trang 3-2</a></p><h3>Đáp án và tiêu chí chấm điểm câu hỏi kiểm tra</h3>
+<p><strong>Q1. Mạng nơ-ron không có hàm kích hoạt xếp 10 tầng ẩn thì vẽ được ranh giới nào?</strong> (2 điểm)</p>
+<ul>
+<li>Đáp án: chỉ có một đường thẳng (trong không gian cao chiều là một mặt phẳng).</li>
+<li>Chấm: kết luận 1 điểm. Lý do 1 điểm: ghép nhiều phép biến đổi tuyến tính vẫn là một phép biến đổi tuyến tính (W₂W₁x = Wx).</li>
+</ul>
+<p><strong>Q2. Vì sao dùng ReLU thay cho sigmoid thì gradient vanishing giảm?</strong> (2 điểm)</p>
+<ul>
+<li>Đáp án: gradient của sigmoid tối đa là 0,25 nên nhân qua từng tầng thì giảm rất nhanh. ReLU có gradient 1 ở vùng dương nên lan ngược không bị co lại.</li>
+<li>Chấm: so sánh 0,25 và 1 là 1 điểm; giải thích "nhân nhau nên giảm" là 1 điểm. Nêu thêm gradient 0 ở vùng âm (nơ-ron bị tắt) thì tốt hơn.</li>
+</ul>
+<p><strong>Q3. Khi đáp án là 1 và dự đoán là 0,41, tính mất mát MSE và ∂L/∂y.</strong> (2 điểm)</p>
+<ul>
+<li>Đáp án: L = (1 − 0,41)² = 0,3481 ≈ 0,35, ∂L/∂y = −2 × (1 − 0,41) = −1,18.</li>
+<li>Chấm: mỗi phần 1 điểm. ∂L/∂y phải đúng cả dấu.</li>
+</ul>
+<p><strong>Q4. Mất mát khi học cứ giảm còn mất mát kiểm định từ một lúc nào đó lại tăng. Đây là trạng thái gì và phải làm gì?</strong> (3 điểm)</p>
+<ul>
+<li>Đáp án: quá khớp (overfitting).</li>
+<li>Chấm: chẩn đoán là quá khớp 1 điểm; dừng sớm để dùng mô hình ở thời điểm mất mát kiểm định thấp nhất 1 điểm; dùng dropout, weight decay hoặc tăng dữ liệu ít nhất một cách 1 điểm.</li>
+</ul>
+<p><strong>Q5. Với kiểm tra có tỷ lệ lỗi 10%, mô hình trả lời "tất cả đều bình thường" thì độ chính xác và độ phủ là bao nhiêu?</strong> (2 điểm)</p>
+<ul>
+<li>Đáp án: độ chính xác 90%, độ phủ 0%.</li>
+<li>Chấm: mỗi phần 1 điểm. Thêm "với dữ liệu mất cân bằng không thể chỉ nhìn độ chính xác" thì tốt hơn.</li>
+</ul>
+<h3>Đáp án mẫu bài tập Colab</h3>
+<p><strong>Bài tập cơ bản: tanh → ReLU, nơ-ron ẩn 4·16·64</strong></p>
+<ul>
+<li>Chỉ cần sửa hai dòng. Đổi hàm kích hoạt thành max(0, z), và đạo hàm thành "1 nếu z &gt; 0, ngược lại 0".</li>
+<li>Chạy thực tế rồi ghi kết quả vào bảng. Khi tăng số nơ-ron, độ chính xác khi học thường tăng, nhưng độ chính xác kiểm định có thể ngừng tăng hoặc giảm từ một điểm nào đó.</li>
+<li>Điểm chấm: xem có chọn thiết lập dựa trên độ chính xác kiểm định không (chọn theo độ chính xác khi học thì bị trừ điểm), và có giải thích bằng quá khớp không.</li>
+</ul>
+<p><strong>Bài tập thử thách: đánh giá 6:2:2 trên dữ liệu công việc của bạn</strong></p>
+<ul>
+<li>Chỉ học bằng dữ liệu học, dùng dữ liệu kiểm định để chọn thiết lập và ngưỡng, còn dữ liệu kiểm tra chỉ dùng một lần ở cuối.</li>
+<li>Việc ngưỡng 0,5 có phù hợp hay không được đánh giá bằng chi phí nghiệp vụ. Ví dụ, nếu bỏ sót lỗi tốn kém thì hạ ngưỡng để tăng độ phủ, đồng thời báo cáo cùng với mức tăng cảnh báo sai (giảm độ chính xác dương).</li>
+<li>Điểm chấm: có báo cáo đủ ba chỉ số không, và căn cứ chọn ngưỡng có phù hợp với bối cảnh nghiệp vụ không. Kiểm tra xem dữ liệu có thông tin cá nhân thì không dùng hoặc đã ẩn danh.</li>
+</ul></section>
+<section class="ans" id="a3-3"><h2><span class="no">3-3</span>Ảnh và CNN</h2><p class="back"><a href="3-3_image_cnn.html#teach">Quay lại mục Mẹo cho giáo viên của trang 3-3</a></p><h3>Đáp án và tiêu chí chấm điểm câu hỏi kiểm tra</h3>
+<p><strong>Q1. Đưa ảnh màu 224×224 vào MLP có 1.000 nơ-ron ẩn thì tầng đầu có bao nhiêu trọng số? (không tính bias)</strong></p>
+<ul>
+<li>정답: 224 × 224 × 3 = 150,528, × 1,000 = <strong>150,528,000개</strong>(약 1억 5천만 개).</li>
+<li>Điểm cộng: một tầng tích chập với 64 bộ lọc màu 3×3 có 3 × 3 × 3 × 64 = 1.728 trọng số (1.792 nếu kể bias).</li>
+<li>Chấm (2 điểm): công thức 1 điểm, đáp số 1 điểm. Quên kênh 3 thì trừ 1 điểm.</li>
+</ul>
+<p><strong>Q2. Với đầu vào 6×6, bộ lọc 3×3 không padding, bước nhảy 1 thì kích thước đầu ra là bao nhiêu?</strong></p>
+<ul>
+<li>Đáp án: (6 − 3 + 1) × (6 − 3 + 1) = <strong>4×4</strong>. 1 điểm.</li>
+</ul>
+<p><strong>Q3. Khi đặt bộ lọc cạnh dọc của mục 5 vào vị trí góc trên bên trái, hãy chứng minh bằng phép tính vì sao đầu ra là −3.</strong></p>
+<ul>
+<li>Đáp án mẫu: Dòng thứ hai của mảnh chồng lên là [0, 3, 3], mỗi dòng của bộ lọc là [1, 0, −1]. 0×1 + 3×0 + 3×(−1) = −3. Dòng thứ nhất và thứ ba đều bằng 0.</li>
+<li>Chấm (2 điểm): chọn đúng mảnh chồng lên 1 điểm, phép nhân từng phần tử rồi cộng đúng 1 điểm.</li>
+</ul>
+<p><strong>Q4. Giá trị max pooling và average pooling của cửa sổ 2×2 [6, 3, 0, 3] là bao nhiêu?</strong></p>
+<ul>
+<li>Đáp án: max <strong>6</strong>, trung bình (6 + 3 + 0 + 3) / 4 = <strong>3</strong>. Mỗi phần 1 điểm.</li>
+</ul>
+<p><strong>Q5. Khi xáo trộn pixel theo cùng quy tắc rồi học từ đầu, MLP và CNN, cái nào giảm nhiều hơn và vì sao?</strong></p>
+<ul>
+<li>Đáp án mẫu: CNN giảm nhiều hơn.<ul>
+<li>CNN đã đưa giả định "các pixel gần nhau có liên quan" vào cấu trúc (bộ lọc 3×3, pooling). Xáo trộn làm giả định này sai.</li>
+<li>MLP vốn không dùng quan hệ vị trí của pixel nên gần như không thay đổi.</li>
+<li>Kết quả thực tế: trên trình duyệt MLP 92,7% → 91,3%, CNN 78,7% → 67,3%. Trung bình 3 hạt giống trên Colab: MLP 88,4% → 90,0%, CNN 80,2% → 65,8%.</li>
+</ul>
+</li>
+<li>Chấm điểm (3 điểm)<ul>
+<li>1 điểm: kết quả (CNN giảm nhiều hơn).</li>
+<li>1 điểm: giải thích giả định của CNN (quan hệ giữa các láng giềng).</li>
+<li>1 điểm: nêu đúng điều kiện (xáo trộn theo cùng quy tắc và <strong>học từ đầu</strong>). Nếu viết "đưa ảnh xáo trộn vào mô hình đã học" thì không cho điểm này.</li>
+</ul>
+</li>
+</ul>
+<h3>Đáp án mẫu bài tập Colab</h3>
+<p><strong>Bài tập cơ bản: thêm bộ lọc đường chéo</strong></p>
+<ul>
+<li>Ví dụ bộ lọc: <code>[[0,1,1],[-1,0,1],[-1,-1,0]]</code> (đường chéo có phía trên bên phải sáng và phía dưới bên trái tối).</li>
+<li>
+<p>Đầu ra 4×4 tính bằng Mã 1:
+  <code>3   0   0  -6
+   6   6   6   0
+   0   0   0   0
+   3   0  -3   0</code></p>
+</li>
+<li>
+<p>Giá trị lớn nhất là <strong>6</strong>, xuất hiện ở vị trí 1·2·3 của hàng 2. Đây không phải nét chéo mà là <strong>ranh giới ngay dưới cạnh trên của chữ 7</strong>. Bộ lọc này phản ứng mạnh với nơi "phía trên·bên phải sáng và phía dưới·bên trái tối", nên cũng phản ứng với ranh giới nằm ngang.</p>
+</li>
+<li>Bài làm tốt sẽ giải thích khi dự đoán (nét chéo) và kết quả thực tế khác nhau bằng con số. Bài học của bài tập này là đoán vị trí phản ứng chỉ từ tên bộ lọc có thể sai.</li>
+<li>Điểm chấm<ul>
+<li>Liên kết cách sắp xếp số trong bộ lọc với vị trí phản ứng khi giải thích.</li>
+<li>Trích dẫn con số tính từ mã.</li>
+</ul>
+</li>
+</ul>
+<p><strong>Bài tập thử thách: tăng cường dữ liệu</strong></p>
+<ul>
+<li>Xu hướng dự kiến<ul>
+<li>Nếu trộn thêm ảnh học đã dịch 1–2 ô, độ chính xác với dịch 1–2 ô của cả hai mô hình đều tăng.</li>
+<li>MLP cũng tăng nhiều, vì nó học thuộc các vị trí đã dịch như dữ liệu.</li>
+<li>Dự kiến ở 3 ô chưa học, CNN vẫn giảm ít hơn. Con số thực tế cần dựa vào kết quả học sinh chạy.</li>
+</ul>
+</li>
+<li>Ví dụ kết luận tốt: "Cấu trúc (chia sẻ trọng số, pooling) giúp mô hình ít bị ảnh hưởng bởi dịch chuyển nhỏ ngay cả khi không có dữ liệu; tăng cường chỉ giúp chịu được những dịch chuyển đã được cho xem. Thực tế hay dùng cả hai."</li>
+</ul>
+<h3>Câu hỏi thường gặp trong lớp</h3>
+<ul>
+<li><strong>"Ở ảnh giữa CNN lại thấp hơn MLP mà?"</strong><ul>
+<li>Đúng. Với thiết lập như trang này (vị trí học và kiểm tra giống nhau, dữ liệu ít) MLP có thể thắng. CNN có ít tham số hơn 4,5 lần.</li>
+<li>Ưu điểm của CNN là ít tham số và bền vững với dịch chuyển. Hiệu quả lớn nhất với dữ liệu thực tế mà vị trí khác nhau.</li>
+</ul>
+</li>
+<li><strong>"CNN nhận ra cùng một thứ dù vị trí thay đổi, đúng không?"</strong><ul>
+<li>Không. Dịch 2 ô thì CNN cũng giảm từ 78,7% xuống 69,3% (trên trình duyệt).</li>
+<li>CNN lớn cũng có thể đổi đáp án khi dịch chuyển vài pixel (Azulay &amp; Weiss, 2019). "Tương đối ít bị rung" mới là cách nói chính xác.</li>
+</ul>
+</li>
+<li><strong>"Khi dịch 1 ô sao MLP lại cao hơn?"</strong><ul>
+<li>Đó là dao động do thí nghiệm nhỏ với một hạt giống và 150 ảnh kiểm tra.</li>
+<li>Với trung bình 3 hạt giống trên Colab, ngay cả ở 1 ô CNN (64,2%) cũng cao hơn MLP (54,7%). Cần dạy luôn rằng kết luận phải dựa trên kết quả lặp lại nhiều lần.</li>
+</ul>
+</li>
+</ul></section>
+<section class="ans" id="a3-4"><h2><span class="no">3-4</span>Âm thanh</h2><p class="back"><a href="3-4_speech.html#teach">Quay lại mục Mẹo cho giáo viên của trang 3-4</a></p><p><strong>Câu hỏi kiểm tra</strong></p>
+<ul>
+<li>Q1 (1 điểm): 4.000 Hz.</li>
+<li>Q2 (1 điểm): 3 Hz.</li>
+<li>Q3 (2 điểm): khoảng 48 dB (lý thuyết 49,92 → 98,08 dB). Công thức 1 điểm, giá trị 1 điểm.</li>
+<li>Q4 (2 điểm): 98 khung. (8.000 − 200) ÷ 80 = 97,5 → làm tròn xuống 97 + 1 = 98. Trả lời "97" thì 1 điểm.</li>
+<li>Q5 (2 điểm): 1.960 giá trị, khoảng một phần tư.</li>
+</ul>
+<p><strong>Ví dụ bài tập</strong></p>
+<ul>
+<li>Cơ bản (NMEL 40, FRAME 400): ma trận đổi thành (giảm số khung) × 40. Cửa sổ dài thì tần số dày hơn nhưng số khung giảm và thay đổi theo thời gian bị làm mờ.<ul>
+<li>Chấm: xem có kiểm tra thay đổi số khung bằng phép tính không.</li>
+</ul>
+</li>
+<li>Thử thách (tự thu âm): thu cùng một âm hai lần thì tương quan không bằng 1. Khoảng cách, tiếng ồn, âm lượng và tốc độ nói tạo ra khác biệt.<ul>
+<li>Kiểm tra xem đã có sự đồng ý về thông tin cá nhân chưa.</li>
+</ul>
+</li>
+</ul></section>
+<section class="ans" id="a3-5"><h2><span class="no">3-5</span>Văn bản</h2><p class="back"><a href="3-5_text.html#teach">Quay lại mục Mẹo cho giáo viên của trang 3-5</a></p><p><strong>Câu hỏi kiểm tra</strong></p>
+<ul>
+<li>Q1 (1점): 0xAC01("각").</li>
+<li>Q2 (2 điểm): 14 byte = 9 + 1 + 4.</li>
+<li>Q3 (2 điểm): dùng tần suất từ làm trọng số, đếm sự xuất hiện của cặp mảnh liền kề, rồi gộp cặp lớn nhất.</li>
+<li>Q4 (2점): 단어 단위는 "모름", BPE는 ["초파리", "들", "이"].</li>
+<li>Q5 (2 điểm): cả hai đều {dog:1, bites:1, man:1}. Cần thông tin vị trí.</li>
+</ul>
+<p><strong>Ví dụ bài tập</strong></p>
+<ul>
+<li>기본(나비 문장 추가): "나비는"은 같은 자리에 오고 같은 단어(꽃을, 날개가)와 함께 나오는 "꿀벌은", "초파리는" 등과 가까워질 것으로 예상된다.<ul>
+<li>Giá trị chạy thực tế để kiểm tra. Giảng viên chạy thử một lần trước giờ học.</li>
+</ul>
+</li>
+<li>Thử thách (số lần gộp): tăng số lần gộp thì từ điển lớn hơn và số token mỗi câu giảm.<ul>
+<li>Quá lớn thì token hiếm tăng và dữ liệu học không đủ.</li>
+<li>Quá nhỏ thì câu dài ra và tính toán tăng.</li>
+<li>Kiểm tra xem có trình bày căn cứ bằng bảng không.</li>
+</ul>
+</li>
+</ul></section>
+<section class="ans" id="a3-6"><h2><span class="no">3-6</span>Chuỗi thời gian·Giá cổ phiếu</h2><p class="back"><a href="3-6_timeseries_stock.html#teach">Quay lại mục Mẹo cho giáo viên của trang 3-6</a></p><p><strong>Câu hỏi kiểm tra</strong></p>
+<ul>
+<li>Q1 (1 điểm): 500 cặp.</li>
+<li>Q2 (2 điểm): 10 lần. 300 cặp học đầu, 480 cặp cuối.</li>
+<li>Q3 (1 điểm): khoảng 4 điểm phần trăm.</li>
+<li>Q4 (2 điểm): thiên lệch lựa chọn·quá khớp. Đoạn kiểm tra chỉ dùng một lần ở cuối.</li>
+<li>Q5 (3 điểm): báo cáo đúng kết quả bằng số (1 điểm), nêu rõ điều kiện dữ liệu·thiết lập (1 điểm), đề xuất giới hạn khái quát hóa và thí nghiệm tiếp theo (1 điểm).</li>
+</ul>
+<p><strong>Ví dụ bài tập</strong></p>
+<ul>
+<li>Cơ bản (chuẩn hóa toàn bộ khoảng thời gian): con số thay đổi đôi chút. Chiều thay đổi tùy dữ liệu.<ul>
+<li>Điều cốt lõi là giải thích rằng dù kết quả tốt lên hay xấu đi, đây là đánh giá dùng thông tin tương lai nên không thể tin được.</li>
+</ul>
+</li>
+<li>Thử thách (dự đoán quy mô biến động): ở mục 2, tự tương quan của trị tuyệt đối lợi suất lớn hơn lợi suất (4/10 so với 0/10). Nên có thể dự đoán cải thiện so với đường cơ sở tương đối lớn.<ul>
+<li>Kết quả thực tế yêu cầu chạy và báo cáo với ít nhất 3 hạt giống.</li>
+</ul>
+</li>
+</ul>
+<p><strong>Lưu ý khi điều hành lớp.</strong> Ở đầu và cuối giờ hãy nói rõ "đây là ví dụ cho mục đích giáo dục, không phải lời khuyên đầu tư". Nếu học sinh hỏi về quyết định mua bán một mã cụ thể thì nói rõ là ngoài phạm vi của trang này.</p></section>
+<section class="ans" id="a3-7"><h2><span class="no">3-7</span>Mô hình chuỗi</h2><p class="back"><a href="3-7_sequence_models.html#teach">Quay lại mục Mẹo cho giáo viên của trang 3-7</a></p><h3>Đáp án và tiêu chí chấm điểm câu hỏi kiểm tra</h3>
+<p><strong>Q1. Nếu lấy trung bình chuỗi rồi đưa vào mạng feedforward thì mất thông tin gì?</strong></p>
+<ul>
+<li>Đáp án mẫu: Mất thứ tự. 100 → 110 → 120 và 120 → 110 → 100 có trung bình đều là 110.</li>
+<li>Chấm (2 điểm): nêu "thứ tự" 1 điểm, đưa ví dụ 1 điểm.</li>
+</ul>
+<p><strong>Q2. Với h_t = tanh(x_t + 0,9·h_(t−1)), nhập 1, 0, 0 thì h_1, h_2 là bao nhiêu?</strong></p>
+<ul>
+<li>Đáp án: h_1 = tanh(1) ≈ <strong>0,762</strong>, h_2 = tanh(0,686) ≈ <strong>0,595</strong>.</li>
+<li>Chấm (2 điểm): mỗi phần 1 điểm. Sai số làm tròn ±0,002 vẫn được tính đúng.</li>
+</ul>
+<p><strong>Q3. f = σ(5) ≈ 0.9933, 입력 게이트가 완전히 닫혀 있다면 20번째 칸의 셀 상태는 처음 값의 몇 배인가?</strong></p>
+<ul>
+<li>Đáp án: 0,9933¹⁹ ≈ <strong>0,880 lần</strong>.</li>
+<li>Điểm cộng: giá trị thực tế ở mục 5 (0,988 → 0,864, khoảng 0,875 lần) hơi nhỏ hơn là vì cổng đầu vào mở 0,007 nên tín hiệu nhiễu (10 số −1 và 9 số +1) rò rỉ vào.</li>
+<li>Chấm (2 điểm): đúng số lần lũy thừa (19) 1 điểm, đúng giá trị 1 điểm. Viết lũy thừa 20 (0,874) thì chỉ 1 điểm.</li>
+</ul>
+<p><strong>Q4. Với 16 nơ-ron ẩn và đầu vào 1, số tham số của tầng hồi quy SimpleRNN, LSTM, GRU (công thức sách giáo khoa) là bao nhiêu?</strong></p>
+<ul>
+<li>Đáp án: một bộ = 16 × 17 + 16 = 288.<ul>
+<li>SimpleRNN: 288</li>
+<li>LSTM: 4 × 288 = 1.152</li>
+<li>GRU (công thức sách giáo khoa): 3 × 288 = 864</li>
+</ul>
+</li>
+<li>Điểm cộng: GRU mặc định của Keras có thêm 48 bias nên là 912. Khớp với kết quả Mã 2.</li>
+<li>Chấm (3 điểm): mỗi phần 1 điểm.</li>
+</ul>
+<p><strong>Q5. LSTM thất bại với T = 100. Có thể kết luận "LSTM không nhớ được lâu" không?</strong></p>
+<ul>
+<li>Đáp án mẫu: Không.<ul>
+<li>Như mục 5, nếu đặt trọng số hợp lý thì LSTM có thể chứa được ký ức dài.</li>
+<li>Thất bại có nghĩa là trong 30 epoch gradient descent không tìm được trọng số đó.</li>
+<li>Phải thay đổi thời gian học, tốc độ học, lượng dữ liệu và chạy lại nhiều hạt giống mới kết luận được.</li>
+</ul>
+</li>
+<li>Chấm điểm (3 điểm)<ul>
+<li>1 điểm: phân biệt năng lực của cấu trúc với kết quả học.</li>
+<li>1 điểm: đề xuất thí nghiệm thay thế.</li>
+<li>1 điểm: nêu sự cần thiết của thí nghiệm lặp (hạt giống).</li>
+</ul>
+</li>
+</ul>
+<h3>Đáp án mẫu bài tập Colab</h3>
+<p><strong>Bài tập cơ bản: luôn mở cổng đầu vào (i = σ(5))</strong></p>
+<ul>
+<li>Kết quả dự kiến: mỗi bước cộng 0,993 × g(±0,995) vào trạng thái ô nhớ. Trạng thái ô nhớ dao động mạnh theo tín hiệu nhiễu gần nhất, và dù đảo tín hiệu đầu tiên thì giá trị ở bước 20 gần như giống nhau.</li>
+<li>Học sinh phải trích dẫn giá trị tính bằng mã. Giảng viên chạy thử một lần trước giờ học để kiểm tra con số.</li>
+<li>Ví dụ kết luận tốt: "Cổng đầu vào quyết định 'khi nào ghi vào'. Ghi bất cứ lúc nào thì tín hiệu cũ bị tín hiệu mới che lấp."</li>
+</ul>
+<p><strong>Thử thách: biến thất bại ở T = 100 thành thành công</strong></p>
+<ul>
+<li>Có thể thử<ul>
+<li>Tăng epoch (ví dụ: 100 trở lên)</li>
+<li>Thay đổi tốc độ học (0,001, 0,01)</li>
+<li>Tăng dữ liệu học</li>
+<li>Học từ chuỗi ngắn rồi tăng dần (học theo chương trình)</li>
+<li>Thay đổi kích thước trạng thái ẩn</li>
+</ul>
+</li>
+<li>Kết quả cần chạy thực tế. Lập bảng với ít nhất 3 hạt giống, và nếu thành công/thất bại tùy hạt giống thì cũng phải báo cáo như một kết quả.</li>
+<li>Điểm chấm: xem có so sánh từng thay đổi một, lần lượt, không. Cũng xem có chọn kết quả để báo cáo không.</li>
+</ul>
+<h3>Câu hỏi thường gặp trong lớp</h3>
+<ul>
+<li><strong>"Sách giáo khoa nói RNN thất bại với chuỗi dài, vậy tại sao SimpleRNN lại thành công ở T = 50?"</strong><ul>
+<li>Nhiệm vụ tương đối đơn giản (chỉ cần nhớ ô đầu tiên), và tùy cách khởi tạo mà trí nhớ có thể kéo dài khá lâu. Lớp hồi quy của Keras mặc định khởi tạo trọng số hồi quy bằng ma trận trực giao.</li>
+<li>Quan trọng là không cố làm kết quả khớp với câu chữ trong sách giáo khoa, mà ghi rõ điều kiện và báo cáo đúng như đã chạy.</li>
+</ul>
+</li>
+<li><strong>"Tại sao GRU thất bại ở T = 50?"</strong><ul>
+<li>Với thiết lập này (30 epoch, tốc độ học 0,005), cả hai hạt giống đều chỉ ở mức đoán bừa. Không thể kết luận nguyên nhân chỉ từ thí nghiệm này. Nối sang bài tập thử thách.</li>
+</ul>
+</li>
+<li><strong>"Cổng quên có sẵn trong LSTM từ đầu không?"</strong><ul>
+<li>Không. Bài báo gốc năm 1997 không có, Gers và cộng sự đã thêm vào trong bài báo năm 2000 (báo cáo hội nghị là năm 1999).</li>
+</ul>
+</li>
+</ul></section>
+<section class="ans" id="a3-8"><h2><span class="no">3-8</span>Attention·Transformer</h2><p class="back"><a href="3-8_attention_transformer.html#teach">Quay lại mục Mẹo cho người dạy trên trang 3-8</a></p><h3>Đáp án và tiêu chí chấm điểm câu hỏi kiểm tra</h3>
+<p><strong>Câu 1. Với q = [2, 0.4], k = [2, 0], d_k = 2, điểm q·k / √d_k là bao nhiêu?</strong></p>
+<ul>
+<li>Đáp án: q·k = 4, 4 / √2 ≈ <strong>2.828</strong>.</li>
+<li>Chấm (2 điểm): tích vô hướng 1 điểm, chia cho căn bậc hai 1 điểm.</li>
+</ul>
+<p><strong>Câu 2. Softmax của điểm [1.98, 1.98, 2.772] và kết quả trộn với V = [10,0], [0,10], [6,6] là bao nhiêu?</strong></p>
+<ul>
+<li>Đáp án: chú ý ≈ [0.238, 0.238, 0.525], kết quả ≈ <strong>[5.53, 5.53]</strong>. Đầu ra code 1 là [5.525, 5.525].</li>
+<li>Chấm (3 điểm): softmax 1 điểm, công thức tổng có trọng số 1 điểm, giá trị 1 điểm. Sai số ±0.01 được coi là đúng.</li>
+</ul>
+<p><strong>Câu 3. Nếu chỉ dùng self-attention không có mã hóa vị trí, khi xáo trộn thứ tự từ, đầu ra của mỗi từ thế nào?</strong></p>
+<ul>
+<li>Đáp án mẫu: giống hệt nhau. Đầu ra của mỗi từ chỉ được quyết định bởi phép so sánh với tất cả từ khác, và tập hợp các từ được so sánh không phụ thuộc thứ tự. Trong code 1 chênh lệch là 1e-16, tức mức sai số tính toán.</li>
+<li>Chấm (2 điểm): kết quả 1 điểm, lý do 1 điểm.</li>
+</ul>
+<p><strong>Câu 4. Số tham số của một lớp multi-head attention với d = 512 là bao nhiêu, và khi đổi thành 16 đầu thì thay đổi thế nào?</strong></p>
+<ul>
+<li>Đáp án: 4 × 512² + 4 × 512 = <strong>1,050,624</strong>. Đổi số đầu cũng không đổi (chỉ thay độ rộng mỗi đầu từ 64 → 32).</li>
+<li>Chấm (2 điểm): giá trị 1 điểm, "không đổi" và lý do 1 điểm.</li>
+</ul>
+<p><strong>Câu 5. Khi độ dài từ 4,096 → 8,192 thì số điểm chú ý là bao nhiêu?</strong></p>
+<ul>
+<li>Đáp án: <strong>gấp 4 lần</strong> (16,777,216 → 67,108,864). 1 điểm.</li>
+</ul>
+<h3>Đáp án mẫu bài tập Colab</h3>
+<p><strong>Bài tập cơ bản: không chia cho √d_k</strong></p>
+<ul>
+<li>Trong ví dụ thư viện, nếu không chia thì điểm lớn gấp √2 lần, và sự chú ý dồn về một phía nhiều hơn.</li>
+<li>Nếu phóng đại vector 10 lần, điểm tăng 100 lần, softmax gần như gán 1 cho một ô. Khi đó độ dốc của các ô còn lại tiến gần 0 và việc học trở nên khó khăn.</li>
+<li>Yêu cầu học sinh trích dẫn giá trị do chính các em tính bằng code.</li>
+</ul>
+<p><strong>Bài tập thử thách: bỏ embedding vị trí</strong></p>
+<ul>
+<li>Dự đoán: nếu không có thông tin vị trí, ô đầu tiên không phân biệt được với các ô khác. Vì vậy không thể chọn riêng ô đầu, và tỷ lệ đúng sẽ tiến gần mức đoán bừa. "Sự chú ý dành cho ô đầu" cũng sẽ giảm về khoảng 1/T.</li>
+<li>Yêu cầu học sinh chạy và xác nhận kết quả thực tế. Giảng viên nên tự chạy một lần trước giờ học.</li>
+<li>Điểm chấm: xem có liên hệ được với "xáo trộn thứ tự vẫn giống nhau" ở mục 6 không.</li>
+</ul>
+<h3>Câu hỏi thường gặp trong lớp</h3>
+<ul>
+<li><strong>"Số LSTM sao khác với 3-7?"</strong><ul>
+<li>Code 2 của 3-8 được dựng lại với mô hình cố định độ dài đầu vào (3-7 thì độ dài tự do). Vì vậy đồ thị tính toán ban đầu và số lần dùng số ngẫu nhiên hơi khác.</li>
+<li>Với T = 100, kết quả 3-7 là 48.9 / 47.2%, còn 3-8 là 50.6 / 57.4%. Kết luận cả hai đều ở mức đoán bừa vẫn giữ nguyên.</li>
+</ul>
+</li>
+<li><strong>"Transformer đã thắng thì LSTM không còn dùng nữa à?"</strong><ul>
+<li>Nhiệm vụ này có đáp án là "một ô đầu tiên", nên đặc biệt có lợi cho attention.</li>
+<li>Mô hình hồi quy vẫn được dùng khi xử lý từng bước theo thời gian thực hoặc khi dữ liệu ít (3-7 mục 9).</li>
+</ul>
+</li>
+<li><strong>"Số tham số của cấu hình gốc trong bài báo là bao nhiêu?"</strong><ul>
+<li>Trang này tính một khối (3,152,384 tham số) bằng công thức để minh họa.</li>
+</ul>
+</li>
+</ul></section>
+</main>
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>Chỉ mục tri thức — tra cứu trong trang này</h2>
+<p class="kgx-sub">Gom lại các khái niệm, phương pháp, tương ứng sinh học, luận điểm và câu hỏi mở xuất hiện trong trang này. Tìm kiếm, bấm mục để xem quan hệ với các mục lân cận, rồi dùng "Xem phần giải thích" để quay lại nội dung.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>Gói bản thể học · thư mục — mang tri thức của trang này đi</h2>
+<p class="kgx-sub">Tải chỉ mục tri thức kèm nguồn dưới dạng tệp. Dùng cho Zotero (BibTeX·RIS), Protégé (Turtle), Neo4j·Gephi (CSV) và gộp nhiều trang (kg.json).</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "answers", "nodes": [{"id": "lab:method/cnn-junior", "type": "Method", "label": {"ko": "CNN (후배, 6-4)", "en": "CNN (junior, 6-4)", "vi": "CNN (đàn em, 6-4)"}, "page": "answers", "anchor": "#a3-3", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["ai", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "작은 필터가 이웃 칸을 함께 보는 합성곱 신경망. 같은 시험지에서 봉인 97.6%를 기록한 6-4의 후배다.", "vi": "Mạng nơ-ron tích chập, trong đó bộ lọc nhỏ xem các ô lân cận cùng nhau. Là đàn em của 6-4, đạt 97,6% trên cùng bộ đề thi niêm phong."}}, {"id": "lab:concept/mlp", "type": "Method", "label": {"ko": "MLP", "en": "Multi-layer perceptron"}, "page": "answers", "anchor": "#a3-3", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["ai", "dl", "rl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "분류 모델과 성적표", "vi": "Mô hình phân loại và bảng điểm"}}, {"id": "lab:metric/accuracy", "type": "Metric", "label": {"ko": "정확도", "en": "Accuracy", "vi": "Độ chính xác"}, "page": "answers", "anchor": "#a3-1", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["stats", "biz", "fin"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "맞힌 비율. 불균형 데이터에서 속기 쉽다.", "vi": "Tỷ lệ dự đoán đúng. Dễ bị đánh lừa với dữ liệu mất cân bằng."}}, {"id": "lab:method/lstm", "type": "Term", "label": {"ko": "LSTM", "en": "long short-term memory"}, "page": "answers", "anchor": "#a3-7", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["fin", "stats", "ai"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "셀 상태와 망각·입력·출력 게이트로 장기 기억을 지키는 RNN.", "vi": "RNN giữ được trí nhớ dài hạn nhờ trạng thái ô nhớ và các cổng quên, nhập và xuất."}}, {"id": "lab:term/transformer", "type": "Concept", "label": {"ko": "트랜스포머", "en": "Transformer", "vi": "Transformer"}, "page": "answers", "anchor": "#a3-8", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["ai", "dl", "llm"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "어텐션으로 문장의 모든 단어를 한 번에 보고 관계를 계산하는 신경망 구조(8회차).", "vi": "Kiến trúc mạng nơ-ron nhìn tất cả từ trong câu cùng lúc bằng cơ chế chú ý và tính toán quan hệ giữa chúng (bài 8)."}}, {"id": "lab:term/tanh", "type": "Term", "label": {"ko": "tanh", "en": "hyperbolic tangent"}, "page": "answers", "anchor": "#a3-2", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["ai", "dl", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "값을 −1과 1 사이로 눌러 주는 함수. 후보 내용(g)과 은닉 상태에 쓴다.", "vi": "Hàm nén giá trị về khoảng −1 đến 1. Dùng cho nội dung ứng viên (g) và trạng thái ẩn."}}, {"id": "lab:concept/gradient", "type": "Concept", "label": {"ko": "기울기", "en": "gradient", "vi": "Gradient"}, "page": "answers", "anchor": "#a3-2", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "ai", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "변수를 아주 조금 바꿨을 때 손실이 얼마나 변하는지. 손실을 줄이려면 기울기 반대쪽으로 고친다.", "vi": "Mức thay đổi của mất mát khi biến thay đổi rất nhỏ. Để giảm mất mát thì sửa theo chiều ngược với độ dốc."}}, {"id": "lab:term/input-gate", "type": "Term", "label": {"ko": "입력 게이트", "en": "input gate", "vi": "Cổng đầu vào"}, "page": "answers", "anchor": "#a3-7", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["ai", "dl", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "새 후보 내용(g)을 셀 상태에 얼마나 더할지 정하는 문.", "vi": "Cổng quyết định mức độ thêm nội dung ứng viên mới (g) vào trạng thái ô nhớ."}}, {"id": "lab:concept/time-series", "type": "Concept", "label": {"ko": "시계열", "en": "time series", "vi": "Học máy"}, "page": "answers", "anchor": "#a3-6", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["stats", "biz", "fin"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "시간 순서대로 쌓인 측정값.", "vi": "Các giá trị đo được tích lũy theo thứ tự thời gian."}}, {"id": "lab:method/gru", "type": "Method", "label": {"ko": "GRU (6-8)", "en": "GRU (6-8)"}, "page": "answers", "anchor": "#a3-7", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["ai", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "LSTM과 같은 목적의 더 간단한 후배. 이 편에서는 이름만 나온다.", "vi": "Đàn em đơn giản hơn có cùng mục đích với LSTM. Trong bài này chỉ được nhắc đến tên."}}, {"id": "lab:method/relu", "type": "Method", "label": {"ko": "ReLU", "en": "Rectified linear unit"}, "page": "answers", "anchor": "#a3-2", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["ai", "dl", "llm"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "0보다 작은 값을 0으로 바꾸는 규칙. f(x) = max(0, x).", "vi": "Quy tắc đổi giá trị nhỏ hơn 0 thành 0. f(x) = max(0, x)."}}, {"id": "lab:term/cell-state", "type": "Term", "label": {"ko": "셀 상태", "en": "cell state", "vi": "Trạng thái ô nhớ"}, "page": "answers", "anchor": "#a3-7", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["ai", "dl", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "LSTM의 장기 기억 줄. 게이트가 지우고 더하며 시점마다 다음으로 넘긴다.", "vi": "Dải ký ức dài hạn của LSTM. Cổng xóa và thêm, rồi chuyển sang từng thời điểm tiếp theo."}}, {"id": "lab:concept/softmax", "type": "Concept", "label": {"ko": "소프트맥스", "en": "Softmax", "vi": "softmax"}, "page": "answers", "anchor": "#a3-8", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["data", "ai", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "점수 여러 개를 합이 1인 확률로", "vi": "Biến nhiều điểm số thành xác suất có tổng bằng 1"}}, {"id": "lab:concept/loss", "type": "Concept", "label": {"ko": "손실", "en": "loss", "vi": "Mất mát"}, "page": "answers", "anchor": "#a3-2", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["ai", "dl", "genai"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "그린 그림과 정답이 얼마나 다른지 나타내는 숫자. 이 페이지에서는 픽셀 차이의 제곱 평균.", "vi": "Con số đo mức độ khác nhau giữa hình vẽ đã dự đoán và đáp án. Ở trang này là trung bình bình phương chênh lệch điểm ảnh."}}, {"id": "lab:metric/recall", "type": "Metric", "label": {"ko": "재현율", "en": "Recall", "vi": "Recall (độ phủ)"}, "page": "answers", "anchor": "#a3-2", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["dl", "data", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "실제 불량 중 잡은 비율.", "vi": "Tỷ lệ bắt được trong số lỗi thật."}}, {"id": "lab:concept/parameter-count", "type": "Concept", "label": {"ko": "파라미터 수", "en": "Parameter count", "vi": "Số tham số"}, "page": "answers", "anchor": "#a3-7", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["dl", "ml"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "학습으로 바뀌는 숫자의 개수. 합성곱 층 (Kh·Kw·Cin + 1)·Cout, 완전연결층 (nin + 1)·nout.", "vi": "Số lượng con số thay đổi khi học. Lớp tích chập (Kh·Kw·Cin + 1)·Cout, lớp kết nối đầy đủ (nin + 1)·nout."}}, {"id": "lab:concept/overfitting", "type": "Concept", "label": {"ko": "과적합", "en": "Overfitting", "vi": "Quá khớp"}, "page": "answers", "anchor": "#a3-2", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["stats", "biz", "data"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "학습 데이터의 잡음까지 외운 상태.", "vi": "Trạng thái học thuộc cả nhiễu trong dữ liệu học."}}, {"id": "lab:term/test-set", "type": "Term", "label": {"ko": "시험 데이터", "en": "test set", "vi": "Dữ liệu kiểm tra"}, "page": "answers", "anchor": "#a3-1", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["dl", "genai"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "학습에 쓰지 않고 채점에만 쓰는 데이터.", "vi": "Dữ liệu không dùng để học, chỉ dùng để chấm điểm."}}, {"id": "lab:metric/validation-loss", "type": "Metric", "label": {"ko": "검증 손실", "en": "Validation loss", "vi": "Hàm mất mát kiểm định"}, "page": "answers", "anchor": "#a3-2", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["dl", "ml", "math"], "match": [], "auto": "autokg-2026-11-24"}, {"id": "lab:topic/convolution", "type": "Topic", "label": {"ko": "합성곱·가중치 공유", "en": "Convolution and weight sharing", "vi": "Tích chập·chia sẻ trọng số"}, "page": "answers", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/mlp", "type": "Topic", "label": {"ko": "다층 퍼셉트론", "en": "Multilayer perceptron", "vi": "Perceptron nhiều lớp"}, "page": "answers", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/accuracy-metrics", "type": "Topic", "label": {"ko": "정확도·손실 지표", "en": "Accuracy and loss metrics", "vi": "Chỉ số độ chính xác·mất mát"}, "page": "answers", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/lstm-gru", "type": "Topic", "label": {"ko": "LSTM·GRU", "en": "LSTM and GRU"}, "page": "answers", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/transformer", "type": "Topic", "label": {"ko": "트랜스포머", "en": "Transformer", "vi": "Transformer"}, "page": "answers", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/activation-function", "type": "Topic", "label": {"ko": "활성화 함수", "en": "Activation function", "vi": "hàm kích hoạt"}, "page": "answers", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/calculus-optimization-math", "type": "Topic", "label": {"ko": "미적분과 최적화 수학", "en": "Calculus for optimization", "vi": "Toán vi tích phân và toán tối ưu"}, "page": "answers", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/time-series", "type": "Topic", "label": {"ko": "시계열 예측", "en": "Time-series forecasting", "vi": "Dự báo chuỗi thời gian"}, "page": "answers", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/loss-function", "type": "Topic", "label": {"ko": "손실 함수", "en": "Loss function", "vi": "Hàm mất mát"}, "page": "answers", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/precision-recall", "type": "Topic", "label": {"ko": "정밀도·재현율", "en": "Precision and recall", "vi": "Precision·Recall"}, "page": "answers", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/bias-variance", "type": "Topic", "label": {"ko": "편향-분산 균형", "en": "Bias–variance trade-off", "vi": "Cân bằng độ lệch–phương sai"}, "page": "answers", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}], "edges": [{"s": "lab:method/cnn-junior", "p": "lab:broader", "o": "lab:topic/convolution", "anchor": "#a3-3", "confidence": "medium"}, {"s": "lab:concept/mlp", "p": "lab:broader", "o": "lab:topic/mlp", "anchor": "#a3-3", "confidence": "medium"}, {"s": "lab:metric/accuracy", "p": "lab:broader", "o": "lab:topic/accuracy-metrics", "anchor": "#a3-1", "confidence": "medium"}, {"s": "lab:method/lstm", "p": "lab:broader", "o": "lab:topic/lstm-gru", "anchor": "#a3-7", "confidence": "medium"}, {"s": "lab:term/transformer", "p": "lab:broader", "o": "lab:topic/transformer", "anchor": "#a3-8", "confidence": "medium"}, {"s": "lab:term/tanh", "p": "lab:broader", "o": "lab:topic/activation-function", "anchor": "#a3-2", "confidence": "medium"}, {"s": "lab:concept/gradient", "p": "lab:broader", "o": "lab:topic/calculus-optimization-math", "anchor": "#a3-2", "confidence": "medium"}, {"s": "lab:term/input-gate", "p": "lab:broader", "o": "lab:topic/lstm-gru", "anchor": "#a3-7", "confidence": "medium"}, {"s": "lab:concept/time-series", "p": "lab:broader", "o": "lab:topic/time-series", "anchor": "#a3-6", "confidence": "medium"}, {"s": "lab:method/gru", "p": "lab:broader", "o": "lab:topic/lstm-gru", "anchor": "#a3-7", "confidence": "medium"}, {"s": "lab:method/relu", "p": "lab:broader", "o": "lab:topic/activation-function", "anchor": "#a3-2", "confidence": "medium"}, {"s": "lab:term/cell-state", "p": "lab:broader", "o": "lab:topic/lstm-gru", "anchor": "#a3-7", "confidence": "medium"}, {"s": "lab:concept/softmax", "p": "lab:broader", "o": "lab:topic/activation-function", "anchor": "#a3-8", "confidence": "medium"}, {"s": "lab:concept/loss", "p": "lab:broader", "o": "lab:topic/loss-function", "anchor": "#a3-2", "confidence": "medium"}, {"s": "lab:metric/recall", "p": "lab:broader", "o": "lab:topic/precision-recall", "anchor": "#a3-2", "confidence": "medium"}, {"s": "lab:concept/overfitting", "p": "lab:broader", "o": "lab:topic/bias-variance", "anchor": "#a3-2", "confidence": "medium"}, {"s": "lab:concept/loss", "p": "lab:prerequisiteOf", "o": "lab:concept/gradient", "anchor": "#a3-2", "confidence": "medium", "note": "다른 해설 페이지에서 확인된 관계"}, {"s": "lab:term/test-set", "p": "lab:partOf", "o": "lab:metric/accuracy", "anchor": "#a3-1", "confidence": "medium", "note": "다른 해설 페이지에서 확인된 관계"}, {"s": "lab:concept/parameter-count", "p": "lab:prerequisiteOf", "o": "lab:concept/loss", "anchor": "#a3-7", "confidence": "medium", "note": "다른 해설 페이지에서 확인된 관계"}, {"s": "lab:method/lstm", "p": "lab:contrastsWith", "o": "lab:method/gru", "anchor": "#a3-7", "confidence": "medium", "note": "다른 해설 페이지에서 확인된 관계"}, {"s": "lab:concept/overfitting", "p": "lab:evaluatedBy", "o": "lab:metric/validation-loss", "anchor": "#a3-2", "confidence": "medium", "note": "다른 해설 페이지에서 확인된 관계"}, {"s": "lab:term/cell-state", "p": "lab:partOf", "o": "lab:method/lstm", "anchor": "#a3-7", "confidence": "medium", "note": "다른 해설 페이지에서 확인된 관계"}, {"s": "lab:term/input-gate", "p": "lab:partOf", "o": "lab:method/lstm", "anchor": "#a3-7", "confidence": "medium", "note": "다른 해설 페이지에서 확인된 관계"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/09","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"교육자용 정답 — 딥러닝 A to Z | AI Model Review","schema:dateCreated":"2026-11-24","schema:version":"1.1","dct:isPartOf":"AI Model Review — 초파리 연구실의 딥러닝 A to Z","schema:about":[{"@id":"lab:method/cnn-junior"},{"@id":"lab:concept/mlp"},{"@id":"lab:metric/accuracy"},{"@id":"lab:method/lstm"},{"@id":"lab:term/transformer"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:method/cnn-junior","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"CNN (후배, 6-4)","@language":"ko"},{"@value":"CNN (junior, 6-4)","@language":"en"}],"skos:definition":[{"@value":"작은 필터가 이웃 칸을 함께 보는 합성곱 신경망. 같은 시험지에서 봉인 97.6%를 기록한 6-4의 후배다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"answers","lab:anchor":"#a3-3","lab:broader":[{"@id":"lab:topic/convolution"}],"skos:broader":[{"@id":"lab:topic/convolution"}]},{"@id":"lab:concept/mlp","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"MLP","@language":"ko"},{"@value":"Multi-layer perceptron","@language":"en"}],"skos:definition":[{"@value":"분류 모델과 성적표","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"answers","lab:anchor":"#a3-3","lab:broader":[{"@id":"lab:topic/mlp"}],"skos:broader":[{"@id":"lab:topic/mlp"}]},{"@id":"lab:metric/accuracy","@type":["lab:Metric","skos:Concept"],"skos:prefLabel":[{"@value":"정확도","@language":"ko"},{"@value":"Accuracy","@language":"en"}],"skos:definition":[{"@value":"맞힌 비율. 불균형 데이터에서 속기 쉽다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"answers","lab:anchor":"#a3-1","lab:broader":[{"@id":"lab:topic/accuracy-metrics"}],"skos:broader":[{"@id":"lab:topic/accuracy-metrics"}]},{"@id":"lab:method/lstm","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"LSTM","@language":"ko"},{"@value":"long short-term memory","@language":"en"}],"skos:definition":[{"@value":"셀 상태와 망각·입력·출력 게이트로 장기 기억을 지키는 RNN.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"answers","lab:anchor":"#a3-7","lab:broader":[{"@id":"lab:topic/lstm-gru"}],"skos:broader":[{"@id":"lab:topic/lstm-gru"}],"lab:contrastsWith":[{"@id":"lab:method/gru"}]},{"@id":"lab:term/transformer","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"트랜스포머","@language":"ko"},{"@value":"Transformer","@language":"en"}],"skos:definition":[{"@value":"어텐션으로 문장의 모든 단어를 한 번에 보고 관계를 계산하는 신경망 구조(8회차).","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"answers","lab:anchor":"#a3-8","lab:broader":[{"@id":"lab:topic/transformer"}],"skos:broader":[{"@id":"lab:topic/transformer"}]},{"@id":"lab:term/tanh","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"tanh","@language":"ko"},{"@value":"hyperbolic tangent","@language":"en"}],"skos:definition":[{"@value":"값을 −1과 1 사이로 눌러 주는 함수. 후보 내용(g)과 은닉 상태에 쓴다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"answers","lab:anchor":"#a3-2","lab:broader":[{"@id":"lab:topic/activation-function"}],"skos:broader":[{"@id":"lab:topic/activation-function"}]},{"@id":"lab:concept/gradient","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"기울기","@language":"ko"},{"@value":"gradient","@language":"en"}],"skos:definition":[{"@value":"변수를 아주 조금 바꿨을 때 손실이 얼마나 변하는지. 손실을 줄이려면 기울기 반대쪽으로 고친다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"answers","lab:anchor":"#a3-2","lab:broader":[{"@id":"lab:topic/calculus-optimization-math"}],"skos:broader":[{"@id":"lab:topic/calculus-optimization-math"}]},{"@id":"lab:term/input-gate","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"입력 게이트","@language":"ko"},{"@value":"input gate","@language":"en"}],"skos:definition":[{"@value":"새 후보 내용(g)을 셀 상태에 얼마나 더할지 정하는 문.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"answers","lab:anchor":"#a3-7","lab:broader":[{"@id":"lab:topic/lstm-gru"}],"skos:broader":[{"@id":"lab:topic/lstm-gru"}],"lab:partOf":[{"@id":"lab:method/lstm"}]},{"@id":"lab:concept/time-series","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"시계열","@language":"ko"},{"@value":"time series","@language":"en"}],"skos:definition":[{"@value":"시간 순서대로 쌓인 측정값.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"answers","lab:anchor":"#a3-6","lab:broader":[{"@id":"lab:topic/time-series"}],"skos:broader":[{"@id":"lab:topic/time-series"}]},{"@id":"lab:method/gru","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"GRU (6-8)","@language":"ko"},{"@value":"GRU (6-8)","@language":"en"}],"skos:definition":[{"@value":"LSTM과 같은 목적의 더 간단한 후배. 이 편에서는 이름만 나온다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"answers","lab:anchor":"#a3-7","lab:broader":[{"@id":"lab:topic/lstm-gru"}],"skos:broader":[{"@id":"lab:topic/lstm-gru"}]},{"@id":"lab:method/relu","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"ReLU","@language":"ko"},{"@value":"Rectified linear unit","@language":"en"}],"skos:definition":[{"@value":"0보다 작은 값을 0으로 바꾸는 규칙. f(x) = max(0, x).","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"answers","lab:anchor":"#a3-2","lab:broader":[{"@id":"lab:topic/activation-function"}],"skos:broader":[{"@id":"lab:topic/activation-function"}]},{"@id":"lab:term/cell-state","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"셀 상태","@language":"ko"},{"@value":"cell state","@language":"en"}],"skos:definition":[{"@value":"LSTM의 장기 기억 줄. 게이트가 지우고 더하며 시점마다 다음으로 넘긴다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"answers","lab:anchor":"#a3-7","lab:broader":[{"@id":"lab:topic/lstm-gru"}],"skos:broader":[{"@id":"lab:topic/lstm-gru"}],"lab:partOf":[{"@id":"lab:method/lstm"}]},{"@id":"lab:concept/softmax","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"소프트맥스","@language":"ko"},{"@value":"Softmax","@language":"en"}],"skos:definition":[{"@value":"점수 여러 개를 합이 1인 확률로","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"answers","lab:anchor":"#a3-8","lab:broader":[{"@id":"lab:topic/activation-function"}],"skos:broader":[{"@id":"lab:topic/activation-function"}]},{"@id":"lab:concept/loss","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"손실","@language":"ko"},{"@value":"loss","@language":"en"}],"skos:definition":[{"@value":"그린 그림과 정답이 얼마나 다른지 나타내는 숫자. 이 페이지에서는 픽셀 차이의 제곱 평균.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"answers","lab:anchor":"#a3-2","lab:broader":[{"@id":"lab:topic/loss-function"}],"skos:broader":[{"@id":"lab:topic/loss-function"}],"lab:prerequisiteOf":[{"@id":"lab:concept/gradient"}]},{"@id":"lab:metric/recall","@type":["lab:Metric","skos:Concept"],"skos:prefLabel":[{"@value":"재현율","@language":"ko"},{"@value":"Recall","@language":"en"}],"skos:definition":[{"@value":"실제 불량 중 잡은 비율.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"answers","lab:anchor":"#a3-2","lab:broader":[{"@id":"lab:topic/precision-recall"}],"skos:broader":[{"@id":"lab:topic/precision-recall"}]},{"@id":"lab:concept/parameter-count","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"파라미터 수","@language":"ko"},{"@value":"Parameter count","@language":"en"}],"skos:definition":[{"@value":"학습으로 바뀌는 숫자의 개수. 합성곱 층 (Kh·Kw·Cin + 1)·Cout, 완전연결층 (nin + 1)·nout.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"answers","lab:anchor":"#a3-7","lab:prerequisiteOf":[{"@id":"lab:concept/loss"}]},{"@id":"lab:concept/overfitting","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"과적합","@language":"ko"},{"@value":"Overfitting","@language":"en"}],"skos:definition":[{"@value":"학습 데이터의 잡음까지 외운 상태.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"answers","lab:anchor":"#a3-2","lab:broader":[{"@id":"lab:topic/bias-variance"}],"skos:broader":[{"@id":"lab:topic/bias-variance"}],"lab:evaluatedBy":[{"@id":"lab:metric/validation-loss"}]},{"@id":"lab:term/test-set","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"시험 데이터","@language":"ko"},{"@value":"test set","@language":"en"}],"skos:definition":[{"@value":"학습에 쓰지 않고 채점에만 쓰는 데이터.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"answers","lab:anchor":"#a3-1","lab:partOf":[{"@id":"lab:metric/accuracy"}]},{"@id":"lab:metric/validation-loss","@type":["lab:Metric","skos:Concept"],"skos:prefLabel":[{"@value":"검증 손실","@language":"ko"},{"@value":"Validation loss","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"answers","lab:anchor":"#a3-2"},{"@id":"lab:topic/convolution","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"합성곱·가중치 공유","@language":"ko"},{"@value":"Convolution and weight sharing","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"answers","lab:anchor":"#kg"},{"@id":"lab:topic/mlp","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"다층 퍼셉트론","@language":"ko"},{"@value":"Multilayer perceptron","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"answers","lab:anchor":"#kg"},{"@id":"lab:topic/accuracy-metrics","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"정확도·손실 지표","@language":"ko"},{"@value":"Accuracy and loss metrics","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"answers","lab:anchor":"#kg"},{"@id":"lab:topic/lstm-gru","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"LSTM·GRU","@language":"ko"},{"@value":"LSTM and GRU","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"answers","lab:anchor":"#kg"},{"@id":"lab:topic/transformer","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"트랜스포머","@language":"ko"},{"@value":"Transformer","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"answers","lab:anchor":"#kg"},{"@id":"lab:topic/activation-function","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"활성화 함수","@language":"ko"},{"@value":"Activation function","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"answers","lab:anchor":"#kg"},{"@id":"lab:topic/calculus-optimization-math","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"미적분과 최적화 수학","@language":"ko"},{"@value":"Calculus for optimization","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"answers","lab:anchor":"#kg"},{"@id":"lab:topic/time-series","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"시계열 예측","@language":"ko"},{"@value":"Time-series forecasting","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"answers","lab:anchor":"#kg"},{"@id":"lab:topic/loss-function","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"손실 함수","@language":"ko"},{"@value":"Loss function","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"answers","lab:anchor":"#kg"},{"@id":"lab:topic/precision-recall","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"정밀도·재현율","@language":"ko"},{"@value":"Precision and recall","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"answers","lab:anchor":"#kg"},{"@id":"lab:topic/bias-variance","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"편향-분산 균형","@language":"ko"},{"@value":"Bias–variance trade-off","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"answers","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "Đáp án dành cho giáo viên — Deep Learning A to Z | AI Model Review", "number": "09", "series": "AI Model Review — Deep Learning A to Z từ phòng thí nghiệm Ruồi giấm", "date": "2026-11-24", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:method/cnn-junior", "lab:concept/mlp", "lab:metric/accuracy", "lab:method/lstm", "lab:term/transformer"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/AI_Model_Review/answers.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "Ahn Sangsun (2026). Đáp án cho người dạy — Deep Learning A to Z | AI Model Review. AI Model Review — Deep Learning A to Z từ phòng thí nghiệm ruồi giấm, v1.1.", "title_ko": "교육자용 정답 — 딥러닝 A to Z | AI Model Review", "series_ko": "AI Model Review — 초파리 연구실의 딥러닝 A to Z", "suggestedCitation_ko": "안상선 (2026). 교육자용 정답 — 딥러닝 A to Z | AI Model Review. AI Model Review — 초파리 연구실의 딥러닝 A to Z, v1.1.", "language": ["vi"], "translationOf": "answers.html"}</script>
+<!-- /lab-kg:body -->
+<footer><div class="wrap">
+  <p><b>Deep Learning A to Z · Đáp án cho người dạy</b> — Tác giả Ahn Sangsun (Giám đốc điều hành M-Robo).</p>
+  <p class="cc"><a href="https://creativecommons.org/licenses/by-nc/4.0/deed.vi" target="_blank" rel="license noopener" aria-label="Creative Commons Ghi công-Phi thương mại 4.0 Quốc tế"><span class="ccb">cc</span><span class="ccb">BY</span><span class="ccb">NC</span></a> Tác phẩm này được công bố theo <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.vi" target="_blank" rel="license noopener">Giấy phép Creative Commons Ghi công-Phi thương mại 4.0 Quốc tế (CC BY-NC 4.0)</a>. Chỉ cho mục đích phi thương mại, bạn có thể chia sẻ và chỉnh sửa tự do, nhưng <b>bắt buộc ghi nguồn</b>. Ví dụ ghi nguồn: Ahn Sangsun, 「Deep Learning A to Z · Đáp án cho người dạy」, AI Model Review.</p>
+</div></footer>
+<script>
+/* ══ 페이지 안 바로가기: 해시 이동 대신 스크립트로 스크롤 (GitHub 미리보기·iframe에서도 작동) ══ */
+(function(){
+  function go(id){var el=document.getElementById(id); if(!el) return false;
+    var nav=document.querySelector('nav.top'), off=(nav?nav.offsetHeight:0)+8;
+    var y=el.getBoundingClientRect().top+(window.pageYOffset||document.documentElement.scrollTop)-off;
+    var smooth=!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    try{window.scrollTo({top:Math.max(0,y),behavior:smooth?'smooth':'auto'});}catch(e){window.scrollTo(0,Math.max(0,y));}
+    try{history.replaceState(null,'','#'+id);}catch(e){}
+    if(el.tabIndex<0&&!/^(A|BUTTON|INPUT|SECTION|HEADER)$/.test(el.tagName)){} return true;}
+  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]'); if(!a) return;
+    var id=decodeURIComponent(a.getAttribute('href').slice(1)); if(!id) return;
+    if(go(id)) e.preventDefault();});
+  window.addEventListener('load',function(){ if(location.hash){var id=decodeURIComponent(location.hash.slice(1)); setTimeout(function(){go(id);},60);}});
+})();
+</script>
+<div class="lang-pick" id="langPick"><button type="button" aria-haspopup="true" aria-expanded="false" aria-label="Ngôn ngữ: Tiếng Việt"><span aria-hidden="true">🌐</span>Tiếng Việt</button><ul hidden><li><a href="answers.html" hreflang="ko" lang="ko" data-l="ko" aria-current="true">Tiếng Hàn</a></li><li><a href="en/answers.html" hreflang="en" lang="en" data-l="en">English</a></li><li><a href="zh/answers.html" hreflang="zh-CN" lang="zh-CN" data-l="zh">中文</a></li><li><a href="ja/answers.html" hreflang="ja" lang="ja" data-l="ja">日本語</a></li><li><a href="uz/answers.html" hreflang="uz" lang="uz" data-l="uz">Oʻzbekcha</a></li><li><a href="ru/answers.html" hreflang="ru" lang="ru" data-l="ru">Русский</a></li><li><a href="vi/answers.html" hreflang="vi" lang="vi" data-l="vi">Tiếng Việt</a></li></ul></div><script>(function(){var p=document.getElementById("langPick"),b=p.querySelector("button"),u=p.querySelector("ul");function t(o){u.hidden=!o;b.setAttribute("aria-expanded",o?"true":"false");}b.addEventListener("click",function(e){e.stopPropagation();t(u.hidden);});document.addEventListener("click",function(){t(false);});document.addEventListener("keydown",function(e){if(e.key==="Escape")t(false);});function go(l,h,e){try{localStorage.setItem("amr-lang",l);}catch(x){}if(location.hash){if(e)e.preventDefault();location.href=h+location.hash;}else if(!e){location.href=h;}}document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest(".lang-pick a[data-l],.lang-bar a[data-l]");if(a)go(a.getAttribute("data-l"),a.getAttribute("href"),e);});Array.prototype.forEach.call(document.querySelectorAll(".lang-nav select"),function(sel){sel.addEventListener("change",function(){var o=sel.options[sel.selectedIndex];go(o.getAttribute("data-l"),o.value,null);});});})();</script>
+<!-- lab-kg:script -->
+<script src="../kg/kgx.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>
