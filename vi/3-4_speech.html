@@ -395,7 +395,7 @@ footer p{max-width:none}
 <meta name="dcterms.isPartOf" content="AI Model Review — Deep Learning A to Z từ phòng thí nghiệm Ruồi giấm">
 <!-- /lab-kg:head -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans",system-ui,sans-serif}</style>
-</head>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
 <body>
 
 <nav class="top" aria-label="Mục lục trang này">
@@ -1284,7 +1284,7 @@ function draw(){var H=320, W=U.fit(cv,H), ctx=cv.getContext('2d'); ctx.clearRect
   ctx.font=f(11,700); ctx.textAlign='left'; ctx.fillStyle=C.info; ctx.fillText('Giá trị gốc',x0,22); ctx.fillStyle=C.gfp; ctx.fillText('Giá trị đã lưu ('+S.b+'bit, '+Math.pow(2,S.b).toLocaleString()+'mức)',x0+70,22); ctx.fillStyle=C.eye; ctx.fillText('Chênh lệch = nhiễu lượng tử (cùng thước)',x0,ny-50);
   stamp(ctx,W,'Giá trị tính toán');}
 function ui(){var th=6.02*S.b+1.76, m=SNR[S.b];
-  U.kpis($('kQ'),[[Math.pow(2,S.b).toLocaleString()+'칸','Số giá trị dùng được (2^bit)'],[U.fx(m,2)+' dB','Tỉ số tín hiệu trên nhiễu (SNR) đo được','g'],[U.fx(th,2)+' dB','Giá trị lý thuyết 6.02 × bit + 1.76','a'],[U.fx(th-m,2)+' dB','Chênh lệch với lý thuyết',Math.abs(th-m)<1?'g':'r']]);
+  U.kpis($('kQ'),[[Math.pow(2,S.b).toLocaleString()+'ô','Số giá trị dùng được (2^bit)'],[U.fx(m,2)+' dB','Tỉ số tín hiệu trên nhiễu (SNR) đo được','g'],[U.fx(th,2)+' dB','Giá trị lý thuyết 6.02 × bit + 1.76','a'],[U.fx(th-m,2)+' dB','Chênh lệch với lý thuyết',Math.abs(th-m)<1?'g':'r']]);
   $('insQ').innerHTML='<p class="'+(S.b<=4?'r':'g')+'">'+S.b+'Với '+Math.pow(2,S.b).toLocaleString()+'cái, '+(S.b<=4?'các bậc hiện rõ, nhiễu (đường đỏ) lớn so với tín hiệu.':'các bậc đủ dày nên không thấy rõ.')+' SNR đo được là '+U.fx(m,2)+' dB, giá trị lý thuyết là '+U.fx(th,2)+' dB.'+(S.b<=4?' Khi ít bit, giá trị đo thấp hơn lý thuyết vì công thức lý thuyết giả định sai số làm tròn phân bố đều, mà số mức ít thì giả định đó không đúng và còn có cắt ở hai đầu.':' Bit càng nhiều thì càng gần lý thuyết.')+' Mỗi bit thêm làm SNR tốt lên khoảng 6 dB. Đĩa CD âm nhạc là 16 bit.</p>';}
 U.seg('#quant [data-qb]','data-qb',function(v){S.b=+v; ui(); draw();});
 $('qPlaySnd').addEventListener('click',function(){ if(!SP.play(function(t){return quant(Math.sin(2*Math.PI*440*t),S.b)},1)) toastMsg('Trình duyệt này không thể phát âm thanh');});
@@ -1478,7 +1478,7 @@ Gloss(GL,{scope:'section.level, header.hero, footer',skip:['mcard','codepanel','
 </script>
 <div class="lang-pick" id="langPick"><button type="button" aria-haspopup="true" aria-expanded="false" aria-label="Ngôn ngữ: Tiếng Việt"><span aria-hidden="true">🌐</span>Tiếng Việt</button><ul hidden><li><a href="3-4_speech.html" hreflang="ko" lang="ko" data-l="ko" aria-current="true">한국어</a></li><li><a href="en/3-4_speech.html" hreflang="en" lang="en" data-l="en">English</a></li><li><a href="zh/3-4_speech.html" hreflang="zh-CN" lang="zh-CN" data-l="zh">中文</a></li><li><a href="ja/3-4_speech.html" hreflang="ja" lang="ja" data-l="ja">日本語</a></li><li><a href="uz/3-4_speech.html" hreflang="uz" lang="uz" data-l="uz">Oʻzbekcha</a></li><li><a href="ru/3-4_speech.html" hreflang="ru" lang="ru" data-l="ru">Русский</a></li><li><a href="vi/3-4_speech.html" hreflang="vi" lang="vi" data-l="vi">Tiếng Việt</a></li></ul></div><script>(function(){var p=document.getElementById("langPick"),b=p.querySelector("button"),u=p.querySelector("ul");function t(o){u.hidden=!o;b.setAttribute("aria-expanded",o?"true":"false");}b.addEventListener("click",function(e){e.stopPropagation();t(u.hidden);});document.addEventListener("click",function(){t(false);});document.addEventListener("keydown",function(e){if(e.key==="Escape")t(false);});function go(l,h,e){try{localStorage.setItem("amr-lang",l);}catch(x){}if(location.hash){if(e)e.preventDefault();location.href=h+location.hash;}else if(!e){location.href=h;}}document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest(".lang-pick a[data-l],.lang-bar a[data-l]");if(a)go(a.getAttribute("data-l"),a.getAttribute("href"),e);});Array.prototype.forEach.call(document.querySelectorAll(".lang-nav select"),function(sel){sel.addEventListener("change",function(){var o=sel.options[sel.selectedIndex];go(o.getAttribute("data-l"),o.value,null);});});})();</script>
 <!-- lab-kg:script -->
-<script src="../kg/kgx.js"></script>
+<script src="../kg/kgx.vi.js"></script>
 <!-- /lab-kg:script -->
 </body>
 </html>

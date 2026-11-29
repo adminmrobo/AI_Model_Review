@@ -395,7 +395,7 @@ footer p{max-width:none}
 <meta name="dcterms.isPartOf" content="AI Model Review — Deep Learning A to Z từ phòng thí nghiệm Ruồi giấm">
 <!-- /lab-kg:head -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans",system-ui,sans-serif}</style>
-</head>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
 <body>
 
 <nav class="top" aria-label="Mục lục trang này">
@@ -1344,7 +1344,7 @@ function draw(){var H=320, W=U.fit(cv,H), ctx=cv.getContext('2d'); ctx.clearRect
   for(var i=0;i<n;i++){ctx.fillStyle=U.rgba(C.info,.55); ctx.fillRect(x0+i*cw,34,cw-2,26);}
   var vx=x0+w+40; ctx.strokeStyle=U.rgba(C.amber,.6); for(i=0;i<n;i+=Math.max(1,Math.floor(n/12))){ctx.beginPath(); ctx.moveTo(x0+i*cw+cw/2,60); ctx.lineTo(vx+60,96); ctx.stroke();}
   for(i=0;i<8;i++){ctx.fillStyle=C.amber; ctx.fillRect(vx+i*15,96,13,22);} ctx.font=f(10.5); ctx.fillStyle=C.muted; ctx.textAlign='left'; ctx.fillText('Độ dài cố định (8 ô)',vx,134);
-  ctx.fillStyle=C.text; ctx.fillText('mỗi từ '+U.fx(8/n,2)+'칸',vx,150);
+  ctx.fillStyle=C.text; ctx.fillText('mỗi từ '+U.fx(8/n,2)+'ô',vx,150);
   var y2=180; U.banner(ctx,'② Xếp hàng: RNN từng ô một, chú ý thì cùng lúc',x0,y2);
   var steps=Math.min(n,Math.floor(u*n*1.2)+1);
   ctx.font=f(11,700); ctx.fillStyle=C.stain; ctx.fillText('RNN',x0,y2+30);
@@ -1353,7 +1353,7 @@ function draw(){var H=320, W=U.fit(cv,H), ctx=cv.getContext('2d'); ctx.clearRect
   for(i=0;i<n;i++){ctx.fillStyle=u>0.05?C.gfp:C.panel2; ctx.fillRect(x0+60+i*cw,y2+58,cw-2,22);}
   ctx.font=f(10.5); ctx.fillStyle=C.muted; ctx.fillText('RNN: '+n+'bước tuần tự · Chú ý: 1 bước cho tất cả (so sánh giữa các ô '+(n*n)+'lần)',x0+60,y2+104);
   stamp(ctx,W,'Sơ đồ minh họa khái niệm');}
-function ui(){var n=S.n; U.kpis($('kM'),[[U.fx(8/n,2)+'칸','ô vector chạy cho mỗi từ',n>10?'r':'a'],[n+'các bước do con người đặt ra | bước học | mạch sinh học | · ước đoán','Phép tính RNN phải lần lượt đi qua','r'],['Bước 1','Phép tính chú ý làm cùng lúc','g'],[(n*n).toLocaleString()+'lần','So sánh giữa các ô mà chú ý thực hiện','a']]);
+function ui(){var n=S.n; U.kpis($('kM'),[[U.fx(8/n,2)+'ô','ô vector chạy cho mỗi từ',n>10?'r':'a'],[n+'các bước do con người đặt ra | bước học | mạch sinh học | · ước đoán','Phép tính RNN phải lần lượt đi qua','r'],['Bước 1','Phép tính chú ý làm cùng lúc','g'],[(n*n).toLocaleString()+'lần','So sánh giữa các ô mà chú ý thực hiện','a']]);
   $('insM').innerHTML='<p class="'+(n>10?'r':'a')+'"Câu có từ '+n+'từ thì mỗi từ chỉ được nhét vào '+U.fx(8/n,2)+'ô của vector cố định, nên càng dài thì phải nén càng mạnh. Thêm nữa, RNN phải tính lần lượt qua '+n+'bước. Attention so sánh mọi từ cùng lúc, nhưng đổi lại số phép so sánh tăng theo '+(n*n).toLocaleString()+'lần (n²). Chi phí này sẽ được xem lại ở mục 9.</p>'; U.playBtn($('mPlay'),S.run);}
 PX.add(cv,function(dt){ if(!S.run) return; S.t+=dt; draw();});
 U.seg('#limits [data-ml]','data-ml',function(v){S.n=+v; S.t=0; ui(); draw();});
@@ -1408,7 +1408,7 @@ function draw(){var H=330, W=U.fit(cv,H), ctx=cv.getContext('2d'); ctx.clearRect
 function ui(){var r=calc(), s=r.S[0], a=r.A[0], o=r.O[0], q=B.Q[S.q], b=a.indexOf(Math.max.apply(null,a));
   $('eqQ').innerHTML='q = ['+q.join(', ')+'] · Điểm = q·k / √2 = ['+s.map(function(v){return U.fx(v,3)}).join(', ')+'] → softmax = ['+a.map(function(v){return U.fx(v,3)}).join(', ')+'] → Kết quả = Σ chú ý × V = <em>['+U.fx(o[0],2)+', '+U.fx(o[1],2)+']</em>';
   U.kpis($('kQ'),[[B.names[b].split(' ')[0],'Sách được chú ý nhiều nhất','g'],[U.pct(a[b]),'Chú ý dành cho sách đó','g'],['['+U.fx(o[0],1)+', '+U.fx(o[1],1)+']','Kết quả trộn (côn trùng, AI)','a']]);
-  $('insQ').innerHTML='<p class="g">Câu hỏi "'+B.qn[S.q]+'" chú ý sách '+B.names[b]+'에 '+U.pct(a[b])+'의 주의를 준다. 하지만 다른 책도 0이 아니다. 어텐션은 하나를 고르는 것이 아니라 <b>섞는다</b>. 그래서 결과는 ['+U.fx(o[0],2)+', '+U.fx(o[1],2)+'], giá trị có nội dung của nhiều sách được cộng theo tỉ lệ. Nhờ cách "tìm mềm" này mà có thể lấy đạo hàm và học bằng lan truyền ngược.</p>';}
+  $('insQ').innerHTML='<p class="g">Câu hỏi "'+B.qn[S.q]+'" chú ý sách '+B.names[b]+'에 '+U.pct(a[b])+'chú ý. Nhưng các cuốn khác cũng không bằng 0. Chú ý không chọn một mà <b>trộn</b>. Vì vậy kết quả là ['+U.fx(o[0],2)+', '+U.fx(o[1],2)+'], giá trị có nội dung của nhiều sách được cộng theo tỉ lệ. Nhờ cách "tìm mềm" này mà có thể lấy đạo hàm và học bằng lan truyền ngược.</p>';}
 PX.add(cv,function(dt){ if(!S.run) return; S.t+=dt; draw();});
 U.seg('#qkv [data-qq]','data-qq',function(v){S.q=+v; S.t=0; ui(); draw();});
 $('qPlay').addEventListener('click',function(){S.run=!S.run; U.playBtn($('qPlay'),S.run);});
@@ -1445,7 +1445,7 @@ function draw(){var H=330, W=U.fit(cv,H), ctx=cv.getContext('2d'); ctx.clearRect
   stamp(ctx,W,'trọng số đặt bằng tay');}
 function ui(){var w=AT.WORDS, r1=AT.H1.A[S.w], r2=AT.H2.A[S.w], b1=r1.indexOf(Math.max.apply(null,r1)), b2=r2.indexOf(Math.max.apply(null,r2)), d=S.d, h=8, p=4*d*d+4*d;
   U.kpis($('kH'),[[w[b1],'Từ nhìn nhiều nhất ở đầu 1 (truy vấn: '+w[S.w]+')','g'],[w[b2],'Từ nhìn nhiều nhất ở đầu 2','m'],[h+' × '+d/h,'Số đầu × chiều đầu (chiều mô hình '+d+')','a'],[p.toLocaleString(),'Tham số của lớp đa đầu chú ý (4d² + 4d)']]);
-  $('insH').innerHTML='<p class="g">Từ truy vấn "'+w[S.w]+'" → ở đầu 1 là "'+w[b1]+'"('+r1[b1].toFixed(3)+'), ở đầu 2 là "'+w[b2]+'"('+r2[b2].toFixed(3)+') được chú ý nhiều nhất. '+(b1!==b2?'Cùng một từ nhưng mỗi đầu nhìn một quan hệ khác.':'Từ này hai đầu nhìn cùng một chỗ.')+'</p><p class="a">Mô hình thực chia chiều d cho số đầu. Bài báo gốc chia d = 512 thành 8 đầu × 64 <a class="fn" href="#ref-vaswani">[R2]</a>. Dù tăng số đầu, kích thước của bốn ma trận W<sub>Q</sub>·W<sub>K</sub>·W<sub>V</sub>·W<sub>O</sub> vẫn là d × d, nên tham số vẫn là 4d² + 4d (có độ lệch). Với chiều mô hình '+d+'이면 '+p.toLocaleString()+'.</p>';}
+  $('insH').innerHTML='<p class="g">Từ truy vấn "'+w[S.w]+'" → ở đầu 1 là "'+w[b1]+'"('+r1[b1].toFixed(3)+'), ở đầu 2 là "'+w[b2]+'"('+r2[b2].toFixed(3)+') được chú ý nhiều nhất. '+(b1!==b2?'Cùng một từ nhưng mỗi đầu nhìn một quan hệ khác.':'Từ này hai đầu nhìn cùng một chỗ.')+'</p><p class="a">Mô hình thực chia chiều d cho số đầu. Bài báo gốc chia d = 512 thành 8 đầu × 64 <a class="fn" href="#ref-vaswani">[R2]</a>. Dù tăng số đầu, kích thước của bốn ma trận W<sub>Q</sub>·W<sub>K</sub>·W<sub>V</sub>·W<sub>O</sub> vẫn là d × d, nên tham số vẫn là 4d² + 4d (có độ lệch). Với chiều mô hình '+d+'thì '+p.toLocaleString()+'.</p>';}
 U.seg('#multi [data-hw]','data-hw',function(v){S.w=+v; ui(); draw();});
 U.seg('#multi [data-hd]','data-hd',function(v){S.d=+v; ui();});
 ui(); draw(); U.onResize(draw);
@@ -1488,11 +1488,11 @@ function draw(){var H=330, W=U.fit(cv,H), ctx=cv.getContext('2d'); ctx.clearRect
   var px=x0+(k+0.5)*(bw+14)-7; U.glow(ctx,px,y+40,12,C.gfp,.9);
   ctx.font=f(11); ctx.fillStyle=C.muted; ctx.textAlign='left';
   ctx.fillText('Tham số của khối · chú ý '+p.mha.toLocaleString()+' + feedforward '+p.ffn.toLocaleString()+' + chuẩn hóa '+p.ln.toLocaleString()+' = '+(p.mha+p.ffn+p.ln).toLocaleString()+'cái',x0,H-40);
-  ctx.fillText('chiều '+p.d+' · đầu '+p.h+'개 · 피드포워드 안쪽 폭 '+p.ff,x0,H-20);
+  ctx.fillText('chiều '+p.d+' · đầu '+p.h+'chiều · độ rộng bên trong feed-forward '+p.ff,x0,H-20);
   stamp(ctx,W,'Giá trị tính toán');}
 function ui(){var p=P(), tot=p.mha+p.ffn+p.ln;
   U.kpis($('kB'),[[p.mha.toLocaleString(),'Chú ý đa đầu','g'],[p.ffn.toLocaleString(),'Lan truyền thuận','m'],[p.ln.toLocaleString(),'2 lớp chuẩn hóa'],[tot.toLocaleString(),'Tổng một khối','a'],[U.pct(p.ffn/tot),'Phần của feedforward']]);
-  $('insB').innerHTML=S.k==='base'?'<p class="a">Một khối trong cấu hình cơ bản của bài báo gốc có '+tot.toLocaleString()+'개의 파라미터를 가진다. 이 가운데 '+U.pct(p.ffn/tot)+'가 피드포워드다. 어텐션은 "어디를 볼지"를, 피드포워드는 칸마다 "본 것을 어떻게 가공할지"를 맡는다. 지름길(잔차 연결)은 층을 깊게 쌓아도 기울기가 잘 흐르게 한다. 3-7의 셀 상태가 덧셈으로 기억을 나르던 것과 비슷한 원리다.</p>':'<p class="a">Khối nhỏ của mã 2 (chiều 16, 2 đầu, chiều đầu 8, feedforward 32) có '+tot.toLocaleString()+'. Cộng thêm lớp đầu vào (32), embedding vị trí (độ dài × 16) và lớp đầu ra (17) thì với độ dài 10 được 2.433, khớp với kết quả của mã 2.</p>';}
+  $('insB').innerHTML=S.k==='base'?'<p class="a">Một khối trong cấu hình cơ bản của bài báo gốc có '+tot.toLocaleString()+'tham số. Trong đó '+U.pct(p.ffn/tot)+'thuộc feed-forward. Chú ý quyết định "nhìn vào đâu", feed-forward quyết định "xử lý thông tin đã thấy thế nào" cho từng vị trí. Đường tắt (kết nối dư) giúp gradient truyền tốt ngay cả khi xếp nhiều lớp, giống nguyên lý ô nhớ cộng dồn của mục 3-7.</p>':'<p class="a">Khối nhỏ của mã 2 (chiều 16, 2 đầu, chiều đầu 8, feedforward 32) có '+tot.toLocaleString()+'. Cộng thêm lớp đầu vào (32), embedding vị trí (độ dài × 16) và lớp đầu ra (17) thì với độ dài 10 được 2.433, khớp với kết quả của mã 2.</p>';}
 PX.add(cv,function(dt){ if(!S.run) return; S.t+=dt; draw();});
 U.seg('#block [data-bd]','data-bd',function(v){S.k=v; ui(); draw();});
 ui(); draw(); U.onResize(draw);
@@ -1537,7 +1537,7 @@ function draw(){var H=290, W=U.fit(cv,H), ctx=cv.getContext('2d'); ctx.clearRect
   stamp(ctx,W,'Giá trị tính toán');}
 function ui(){var n=S.n, e=n*n, mb=e*2/1048576;
   U.kpis($('kW'),[[n.toLocaleString(),'Độ dài n'],[e.toLocaleString(),'Số điểm chú ý n²','r'],[mb>=1024?U.fx(mb/1024,1)+' GB':U.fx(mb,1)+' MB','Điểm lưu ở 16 bit (một đầu, một lớp)','a'],['× 4','Nếu tăng độ dài gấp đôi','r']]);
-  $('insW').innerHTML='<p class="r">Độ dài '+n.toLocaleString()+'이면 주의 점수가 '+e.toLocaleString()+'. Dù lưu mỗi số bằng 2 byte, một đầu một lớp đã tốn '+(mb>=1024?U.fx(mb/1024,1)+' GB':U.fx(mb,1)+' MB')+', và mô hình thực có hàng chục đầu và lớp. Triển khai thực tế tính theo từng phần để không lưu cả ma trận, nhưng khối lượng tính vẫn tỉ lệ với n². Khác với phần feedforward (đường xanh tỉ lệ với độ dài), chú ý đắt lên nhanh hơn nhiều khi độ dài tăng.</p>';}
+  $('insW').innerHTML='<p class="r">Độ dài '+n.toLocaleString()+'thì điểm chú ý là '+e.toLocaleString()+'. Dù lưu mỗi số bằng 2 byte, một đầu một lớp đã tốn '+(mb>=1024?U.fx(mb/1024,1)+' GB':U.fx(mb,1)+' MB')+', và mô hình thực có hàng chục đầu và lớp. Triển khai thực tế tính theo từng phần để không lưu cả ma trận, nhưng khối lượng tính vẫn tỉ lệ với n². Khác với phần feedforward (đường xanh tỉ lệ với độ dài), chú ý đắt lên nhanh hơn nhiều khi độ dài tăng.</p>';}
 U.seg('#why [data-wn]','data-wn',function(v){S.n=+v; ui(); draw();});
 ui(); draw(); U.onResize(draw);
 /* 코드 2 결과표: 실행 결과 문자열에서 직접 읽는다 */
@@ -1649,7 +1649,7 @@ Gloss(GL,{scope:'section.level, header.hero, footer',skip:['mcard','codepanel','
 </script>
 <div class="lang-pick" id="langPick"><button type="button" aria-haspopup="true" aria-expanded="false" aria-label="Ngôn ngữ: Tiếng Việt"><span aria-hidden="true">🌐</span>Tiếng Việt</button><ul hidden><li><a href="3-8_attention_transformer.html" hreflang="ko" lang="ko" data-l="ko" aria-current="true">Tiếng Hàn</a></li><li><a href="en/3-8_attention_transformer.html" hreflang="en" lang="en" data-l="en">English</a></li><li><a href="zh/3-8_attention_transformer.html" hreflang="zh-CN" lang="zh-CN" data-l="zh">中文</a></li><li><a href="ja/3-8_attention_transformer.html" hreflang="ja" lang="ja" data-l="ja">日本語</a></li><li><a href="uz/3-8_attention_transformer.html" hreflang="uz" lang="uz" data-l="uz">Oʻzbekcha</a></li><li><a href="ru/3-8_attention_transformer.html" hreflang="ru" lang="ru" data-l="ru">Русский</a></li><li><a href="vi/3-8_attention_transformer.html" hreflang="vi" lang="vi" data-l="vi">Tiếng Việt</a></li></ul></div><script>(function(){var p=document.getElementById("langPick"),b=p.querySelector("button"),u=p.querySelector("ul");function t(o){u.hidden=!o;b.setAttribute("aria-expanded",o?"true":"false");}b.addEventListener("click",function(e){e.stopPropagation();t(u.hidden);});document.addEventListener("click",function(){t(false);});document.addEventListener("keydown",function(e){if(e.key==="Escape")t(false);});function go(l,h,e){try{localStorage.setItem("amr-lang",l);}catch(x){}if(location.hash){if(e)e.preventDefault();location.href=h+location.hash;}else if(!e){location.href=h;}}document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest(".lang-pick a[data-l],.lang-bar a[data-l]");if(a)go(a.getAttribute("data-l"),a.getAttribute("href"),e);});Array.prototype.forEach.call(document.querySelectorAll(".lang-nav select"),function(sel){sel.addEventListener("change",function(){var o=sel.options[sel.selectedIndex];go(o.getAttribute("data-l"),o.value,null);});});})();</script>
 <!-- lab-kg:script -->
-<script src="../kg/kgx.js"></script>
+<script src="../kg/kgx.vi.js"></script>
 <!-- /lab-kg:script -->
 </body>
 </html>

@@ -395,7 +395,7 @@ footer p{max-width:none}
 <meta name="dcterms.isPartOf" content="AI Model Review — Deep Learning A to Z từ phòng thí nghiệm Ruồi giấm">
 <!-- /lab-kg:head -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans",system-ui,sans-serif}</style>
-</head>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
 <body>
 
 <nav class="top" aria-label="Mục lục trang này">
@@ -1558,12 +1558,12 @@ function draw(){var H=330, W=U.fit(cv,H), ctx=cv.getContext('2d'); ctx.clearRect
     rows.forEach(function(r,i){var y=80+i*100, w=bw*Math.log10(r[1])/lmax*u2;
       ctx.font=f(12.5,700); ctx.fillStyle=C.text; ctx.textAlign='left'; ctx.fillText(r[0],x1,y);
       ctx.fillStyle=C.panel2; ctx.fillRect(x1,y+10,bw,26); ctx.fillStyle=r[2]; ctx.fillRect(x1,y+10,w,26);
-      ctx.font=f(13,700); ctx.fillStyle=C.text; ctx.fillText(r[1].toLocaleString()+'개 ('+big(r[1])+')',x1,y+58);});
+      ctx.font=f(13,700); ctx.fillStyle=C.text; ctx.fillText(r[1].toLocaleString()+'('+big(r[1])+')',x1,y+58);});
     ctx.font=f(10.5); ctx.fillStyle=C.muted; ctx.fillText('Độ dài thanh theo thang logarit (mỗi 10 lần có độ dài bằng nhau). Chênh lệch thực tế lớn hơn nhiều so với thanh.',x1,H-18);}
   else if(S.r==='sh'||S.r==='pm'){
     if(!R.ready){ctx.font=f(13,700); ctx.fillStyle=C.amber; ctx.textAlign='center'; ctx.fillText('Đang học hai mô hình ở nền ('+R.ep+' / '+R.total+' epoch)',W/2,H/2); stamp(ctx,W,'Tính toán minh họa'); return;}
     if(S.r==='sh'){var k=Math.floor(t/1.6)%4, T=D3.TESTS[k], d=T[Math.floor(t/1.6)%T.length], c3=15;
-      U.banner(ctx,'Ảnh kiểm tra ('+k+'칸 옮김)'); drawImg(ctx,d.x,20,44,c3);
+      U.banner(ctx,'Ảnh kiểm tra ('+k+'ô dịch)'); drawImg(ctx,d.x,20,44,c3);
       var pm=R.M.fwd(d.x).p, pc=R.C.fwd(d.x).p; ctx.font=f(11); ctx.textAlign='left';
       [['MLP',pm,C.eye],['CNN',pc,C.gfp]].forEach(function(r,i){var b=r[1].indexOf(Math.max.apply(null,r[1])); ctx.fillStyle=r[2]; ctx.fillText(r[0]+' Phán đoán: '+D3.NAMES[b]+' ('+U.fx(r[1][b])+')'+(b===d.y?' ✓':' ✗'),20,44+12*c3+20+i*18);});
       var gx=260, gw=W-gx-30, gh=H-90, gy=44; U.banner(ctx,'Độ chính xác kiểm tra theo số ô dịch',gx);
@@ -1573,7 +1573,7 @@ function draw(){var H=330, W=U.fit(cv,H), ctx=cv.getContext('2d'); ctx.clearRect
       ctx.font=f(10); ctx.fillStyle=C.muted; ctx.fillText('Đoán mò 33%',gx+4,P(0,1/3)[1]-4);
       [['MLP',R.shift.M,C.eye],['CNN',R.shift.C,C.gfp]].forEach(function(r){ctx.strokeStyle=r[2]; ctx.lineWidth=2.4; ctx.beginPath(); r[1].forEach(function(a,i){var p=P(i,a); i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]);}); ctx.stroke();
         r[1].forEach(function(a,i){var p=P(i,a); U.circle(ctx,p[0],p[1],i===k?6:4,r[2]); ctx.font=f(10.5,700); ctx.fillStyle=r[2]; ctx.textAlign='center'; ctx.fillText(pct(a),p[0],p[1]+(r[0]==='MLP'?-10:18));});});
-      ctx.font=f(10.5); ctx.fillStyle=C.muted; ctx.textAlign='center'; [0,1,2,3].forEach(function(i){ctx.fillText(i+'칸',P(i,0)[0],gy+gh+14);});}
+      ctx.font=f(10.5); ctx.fillStyle=C.muted; ctx.textAlign='center'; [0,1,2,3].forEach(function(i){ctx.fillText(i+'ô',P(i,0)[0],gy+gh+14);});}
     else {var img2=D3.EX[0], c4=13, uu=U.clamp((t%6)/3,0,1), P2=D3.PERM; U.banner(ctx,'Xáo điểm ảnh cùng quy tắc');
       drawImg(ctx,img2,20,44,c4); var sx2=20+12*c4+60;
       for(var i2=0;i2<144;i2++){var src=P2[i2], fx=20+(src%12)*c4, fy=44+Math.floor(src/12)*c4, tx=sx2+(i2%12)*c4, ty=44+Math.floor(i2/12)*c4, x=fx+(tx-fx)*uu, y=fy+(ty-fy)*uu, v=Math.round(U.clamp(img2[src],0,1)*255); ctx.fillStyle='rgb('+v+','+v+','+v+')'; ctx.fillRect(x,y,c4,c4);}
@@ -1634,7 +1634,7 @@ function draw(){var H=330, W=U.fit(cv,H), ctx=cv.getContext('2d'); ctx.clearRect
       ctx.strokeStyle=C.amber; ctx.lineWidth=2; ctx.strokeRect(ox+px*oc,y0+py*oc,oc-1,oc-1);
       var fx=ox+10*oc+40; U.banner(ctx,'Bộ lọc (cùng 9 số ở mọi vị trí)',fx);
       VF.forEach(function(w,i){var x=fx+(i%3)*30, y=y0+Math.floor(i/3)*30; ctx.fillStyle=w>0?U.rgba(C.gfp,.5):w<0?U.rgba(C.stain,.5):C.panel2; ctx.fillRect(x,y,28,28); ctx.font=f(13,700); ctx.fillStyle=C.text; ctx.textAlign='center'; ctx.fillText(w>0?'+1':w<0?'−1':'0',x+14,y+19);});}}
-  else if(S.k==='pool'){var k=Math.floor(t/1.8)%3, c5=13, x1=20, y1=50; U.banner(ctx,'Đầu vào (dịch + sang phải '+k+'칸 오른쪽으로)');
+  else if(S.k==='pool'){var k=Math.floor(t/1.8)%3, c5=13, x1=20, y1=50; U.banner(ctx,'Đầu vào (dịch + sang phải '+k+'ô sang phải)');
     drawImg(ctx,PL[k],x1,y1,c5);
     var o2=CV[k], mx3=0; CV.forEach(function(a){for(var i=0;i<100;i++)mx3=Math.max(mx3,a[i]);});
     var gx=x1+12*c5+50; U.banner(ctx,'Tích chập + ReLU (10×10)',gx); heatMap(ctx,o2,10,gx,y1,15,mx3);
@@ -1654,7 +1654,7 @@ function ui(){var k, s;
   if(S.k==='local'){k=[['9 số','Kết nối của nơ-ron CNN (3×3)','g'],['144 cái','Kết nối của nơ-ron MLP (12×12)','r']]; s='<p class="g">Nơ-ron CNN chỉ nhìn một mảnh nhỏ như 3×3. Điều này được gắn vào cấu trúc để các điểm ảnh lân cận được tính cùng nhau, ngăn việc "mất quan hệ lân cận" nêu ở Phần 3.</p>';}
   else if(S.k==='share'){k=[['9 số','Trọng số của bộ lọc này (+ bias 1)','g'],['100 ô','Bản đồ đầu ra mà bộ lọc này tạo ra','m'],['14.400 cái','Số lượng để tạo cùng đầu ra theo cách MLP (144 × 100)','r']]; s='<p class="g">Vì cùng một bộ lọc được dùng ở mọi vị trí, nên chỉ có 9 trọng số mà bản đồ đầu ra vẫn có 100 ô. Ảnh có lớn đến đâu thì số trọng số của bộ lọc vẫn không đổi (mục 3 ②). Ngoài ra, một đường dọc ở vị trí nào cũng đều được cùng một bộ lọc phát hiện. Vì vậy, hoa văn trên bản đồ đầu ra cũng dịch chuyển theo đầu vào.</p>';}
   else if(S.k==='pool'){k=[[CH.c1+' → '+CH.p1,'Dịch 1 ô: các ô thay đổi (trước khi gộp 100 → sau khi gộp 25)','a'],[CH.c2+' → '+CH.p2,'Dịch 2 ô: các ô thay đổi','r']];
-    s='<p class="a">Khi dịch dấu + đi 1 ô, trong 100 ô của bản đồ tích chập có '+CH.c1+'칸이 바뀌고, 최대 풀링 뒤에는 25칸 중 '+CH.p1+'칸이 바뀐다. 2칸 옮기면 '+CH.c2+'칸 → '+CH.p2+'칸이다. 풀링은 2×2 창 안의 이동을 일부 흡수하지만, 다음 창으로 넘어가는 이동은 그대로 남긴다. 그래서 바뀐 칸이 0이 되지는 않는다.</p>';}
+    s='<p class="a">Khi dịch dấu + đi 1 ô, trong 100 ô của bản đồ tích chập có '+CH.c1+'ô đổi, và sau max pooling có 25 ô trong '+CH.p1+'ô thay đổi. Dịch 2 ô thì '+CH.c2+'ô → '+CH.p2+'ô. Pooling hấp thụ một phần dịch chuyển trong cửa sổ 2×2, nhưng dịch sang cửa sổ kế bên thì vẫn còn. Vì vậy ô đổi không về 0.</p>';}
   else {k=[['3×3','Sau tích chập 1','g'],['4×4','Sau gộp','a'],['8×8','Sau tích chập 2','m']]; s='<p class="m">Khi xếp chồng nhiều lớp, vùng mà một nơ-ron nhìn thấy (trường tiếp nhận) mở rộng ra. Lớp đầu nhìn các đoạn thẳng ngắn, lớp thứ hai nhìn sự kết hợp của chúng (giao nhau, góc, đường cong). CNN ở mục 8 dùng hai lớp này để nhìn vùng 8×8, bao phủ phần lớn ảnh 12×12.</p>';}
   U.kpis($('kI'),k); $('insI').innerHTML=s;}
 PX.add(cv,function(dt){ if(!S.run) return; S.t+=dt; draw();});
@@ -1703,9 +1703,9 @@ function draw(){var H=360, W=U.fit(cv,H), ctx=cv.getContext('2d'); ctx.clearRect
 function ui(){var F=CV6.F[S.f], py=Math.floor(S.pos/4), px=S.pos%4, terms=[], sum=0;
   for(var a=0;a<3;a++)for(var b=0;b<3;b++){var v=CV6.IMG[(py+a)*6+px+b], w=F.k[a*3+b]; sum+=v*w; if(v!==0&&w!==0) terms.push(v+'×'+(F.lab[a*3+b].charAt(0)==='−'?'('+F.lab[a*3+b]+')':F.lab[a*3+b]));}
   var o=out()[S.pos];
-  $('eqV').innerHTML='<b>Đầu ra['+(py+1)+'줄, '+(px+1)+'칸]</b> = 겹친 9칸끼리 곱한 값의 합 = '+(terms.length?terms.join(' + '):'0 (không có ô nào nhân ra khác 0)')+(terms.length?' (bỏ qua các tích có số 0)':'')+' = <em>'+CV6.fmt(o)+'</em>';
+  $('eqV').innerHTML='<b>Đầu ra['+(py+1)+'hàng, '+(px+1)+'cột]</b> = tổng tích các 9 ô chồng lên nhau = '+(terms.length?terms.join(' + '):'0 (không có ô nào nhân ra khác 0)')+(terms.length?' (bỏ qua các tích có số 0)':'')+' = <em>'+CV6.fmt(o)+'</em>';
   var s, oo=out(), mxv=Math.max.apply(null,oo), mnv=Math.min.apply(null,oo), imx=oo.indexOf(mxv), imn=oo.indexOf(mnv);
-  if(S.f==='v') s='<p class="g">Bộ lọc cạnh dọc cho giá trị dương tại biên dọc kiểu "bên trái sáng, bên phải tối" và giá trị âm tại biên đối diện. Giá trị lớn nhất '+CV6.fmt(mxv)+'은 '+(Math.floor(imx/4)+1)+'hàng '+(imx%4+1)+', giá trị nhỏ nhất '+CV6.fmt(mnv)+'은 '+(Math.floor(imn/4)+1)+'hàng '+(imn%4+1)+'칸이다. 7의 비스듬한 획과 오른쪽 세로 획 근처에서 크게 반응한다.</p>';
+  if(S.f==='v') s='<p class="g">Bộ lọc cạnh dọc cho giá trị dương tại biên dọc kiểu "bên trái sáng, bên phải tối" và giá trị âm tại biên đối diện. Giá trị lớn nhất '+CV6.fmt(mxv)+'là '+(Math.floor(imx/4)+1)+'hàng '+(imx%4+1)+', giá trị nhỏ nhất '+CV6.fmt(mnv)+'là '+(Math.floor(imn/4)+1)+'hàng '+(imn%4+1)+'ô. Nó phản ứng mạnh quanh nét chéo và nét dọc bên phải của chữ 7.</p>';
   else if(S.f==='h') s='<p class="g">Bộ lọc cạnh ngang cho giá trị dương tại biên ngang có phần trên sáng và phần dưới tối. Ô ngay dưới cạnh trên của số 7 (hàng 2) phản ứng mạnh (giá trị '+CV6.fmt(oo[4])+').</p>';
   else if(S.f==='b') s='<p class="g">Bộ lọc làm mờ là trung bình của 9 ô. Giá trị nằm trong khoảng 0~'+CV6.fmt(mxv)+'. Nó giảm nhiễu nhưng cũng làm mờ biên.</p>';
   else s='<p class="g">Bộ lọc làm sắc nét nhân 5 ở tâm và −1 ở trên, dưới, trái, phải. Các ô trên nét được làm lớn (tối đa '+CV6.fmt(mxv)+'), các ô cạnh nét thành số âm (tối thiểu '+CV6.fmt(mnv)+') để tăng độ tương phản.</p>';
@@ -1745,7 +1745,7 @@ function draw(){var H=340, W=U.fit(cv,H), ctx=cv.getContext('2d'); ctx.clearRect
   stamp(ctx,W,'Giá trị tính toán');}
 function ui(){var A=calc(S.sh), B=calc(0), k=[[CV6.F[S.f].n,'Bộ lọc'],[(S.m==='max'?'cực đại':'trung bình'),'Cách gộp','m'],['16 → 4','Số ô (còn 1/4)','a']], s;
   if(S.sh){var dc=diff(A.r,B.r), dp=diff(A.p,B.p); k.push([dc+' / 16','Ô thay đổi trước gộp (sau ReLU)','r']); k.push([dp+' / 4','Ô thay đổi sau gộp',dp?'r':'g']);
-    s='<p class="'+(dp/4<dc/16?'g':'a')+'">Khi dịch hình sang phải 1 ô, trong 4×4 sau ReLU có '+dc+'칸('+U.pct(dc/16)+') thay đổi, và '+(S.m==='max'?'cực đại':'trung bình')+' sau gộp, trong 2×2 có '+dp+'칸('+U.pct(dp/4)+') thay đổi. '+(dp===0?'Trường hợp này gộp đã hấp thụ hoàn toàn sự dịch chuyển.':dp/4<dc/16?'Gộp đã hấp thụ một phần sự dịch chuyển nhưng chưa chặn hết.':'Trường hợp này sau gộp, tỉ lệ ô thay đổi không giảm. Gộp không phải lúc nào cũng hấp thụ được sự dịch chuyển.')+(S.m==='avg'?' Gộp trung bình nhạy với dịch chuyển hơn gộp cực đại vì chỉ cần một giá trị trong cửa sổ đổi là kết quả đã đổi.':'')+'</p>';}
+    s='<p class="'+(dp/4<dc/16?'g':'a')+'">Khi dịch hình sang phải 1 ô, trong 4×4 sau ReLU có '+dc+'ô ('+U.pct(dc/16)+') thay đổi, và '+(S.m==='max'?'cực đại':'trung bình')+' sau gộp, trong 2×2 có '+dp+'ô ('+U.pct(dp/4)+') thay đổi. '+(dp===0?'Trường hợp này gộp đã hấp thụ hoàn toàn sự dịch chuyển.':dp/4<dc/16?'Gộp đã hấp thụ một phần sự dịch chuyển nhưng chưa chặn hết.':'Trường hợp này sau gộp, tỉ lệ ô thay đổi không giảm. Gộp không phải lúc nào cũng hấp thụ được sự dịch chuyển.')+(S.m==='avg'?' Gộp trung bình nhạy với dịch chuyển hơn gộp cực đại vì chỉ cần một giá trị trong cửa sổ đổi là kết quả đã đổi.':'')+'</p>';}
   else s='<p class="g">ReLU đổi mọi số âm thành 0. Nó bỏ tín hiệu "hoa văn ở chiều ngược lại" và chỉ giữ lại "có hoa văn". Gộp giữ lại cho mỗi cửa sổ 2×2 '+(S.m==='max'?'giá trị lớn nhất':'trung bình của bốn giá trị')+' một số, giảm số lượng còn 1/4. Hãy bấm "Đầu vào: dịch sang phải 1 ô" để xem điều gì thay đổi.</p>';
   U.kpis($('kP'),k); $('insP').innerHTML=s;}
 PX.add(cv,function(dt){ if(!S.run) return; S.t+=dt; draw();});
@@ -1785,7 +1785,7 @@ function draw(){var H=360, W=U.fit(cv,H), ctx=cv.getContext('2d'); ctx.clearRect
 function ui(){var R=D3.R; if(!R.ready){U.kpis($('kQ'),[[R.ep+' / '+R.total,'Tiến trình học nền (epoch)']]); $('insQ').innerHTML='<p class="a">Đang huấn luyện cùng CNN như mục 8 ở nền. Hình sẽ xuất hiện sau một lát.</p>'; return;}
   var p=R.C.fwd(D3.EX[S.i]).p, b=p.indexOf(Math.max.apply(null,p)), truth=S.i===3?0:S.i, ok=b===truth, p0=R.C.fwd(D3.EX[0]).p;
   U.kpis($('kQ'),[[D3.NAMES[b],'Phán đoán',ok?'g':'r'],[U.pct(p[b]),'Xác suất đó',ok?'g':'r'],[S.m==='gmax'?'8 số':'72 số','Số chuyển sang lớp tiếp theo','m'],[S.m==='gmax'?'27 số':'219 số','Trọng số lớp cuối (số × 3 + độ lệch 3)','a']]);
-  var s='<p class="'+(ok?'g':'r')+'">'+(S.i===3?'Dấu + dịch 2 ô':D3.NAMEK[S.i])+' hình '+D3.NAMEK[b]+'(으)로 판정했다(확률 '+U.pct(p[b])+')'+(ok?'.':'). Sai rồi.')+(S.i===3?' Khi dấu + nằm giữa, xác suất + là '+U.pct(p0[0])+'. Gộp cực đại toàn cục chỉ giữ lại "phản ứng lớn nhất ở bất kỳ đâu trên bản đồ", nên dễ cho cùng một số dù vị trí đổi. Tuy nhiên khi hình gần mép, một số nét không nằm trọn trong cửa sổ 3×3 nên phản ứng thay đổi.':'')+'</p>';
+  var s='<p class="'+(ok?'g':'r')+'">'+(S.i===3?'Dấu + dịch 2 ô':D3.NAMEK[S.i])+' hình '+D3.NAMEK[b]+'(xác suất '+U.pct(p[b])+')'+(ok?'.':'). Sai rồi.')+(S.i===3?' Khi dấu + nằm giữa, xác suất + là '+U.pct(p0[0])+'. Gộp cực đại toàn cục chỉ giữ lại "phản ứng lớn nhất ở bất kỳ đâu trên bản đồ", nên dễ cho cùng một số dù vị trí đổi. Tuy nhiên khi hình gần mép, một số nét không nằm trọn trong cửa sổ 3×3 nên phản ứng thay đổi.':'')+'</p>';
   s+=S.m==='gmax'?'<p class="a">Viền vàng là ô phản ứng mạnh nhất của mỗi bản đồ. Lấy giá trị đó, tổng cộng 8 số đi tới lớp tiếp theo. Vị trí của nó bị bỏ đi.</p>':'<p class="a">Duỗi phẳng nối 72 ô của 8 bản đồ theo thứ tự. Thông tin vị trí "ô thứ mấy của bản đồ thứ mấy" được giữ lại, nên lớp tiếp theo học trọng số khác nhau cho từng ô. Vì vậy nó lại nhạy với vị trí và có nhiều trọng số gấp 8 lần. Mô hình này thực tế dùng gộp cực đại toàn cục.</p>';
   $('insQ').innerHTML=s;}
 PX.add(cv,function(dt){ if(!S.run) return; S.t+=dt; draw();});
@@ -1823,7 +1823,7 @@ function draw(){var H=360, W=U.fit(cv,H), ctx=cv.getContext('2d'); ctx.clearRect
   // 결과 막대
   var rx=gx+gw+30, rw=W-rx-16; U.banner(ctx,S.x==='perm'?'Trước khi xáo trộn → sau khi xáo trộn (huấn luyện từ đầu)':'Độ chính xác kiểm tra theo số ô dịch',rx);
   if(!B.done){ctx.font=f(12); ctx.fillStyle=C.muted; ctx.textAlign='left'; ctx.fillText(B.ep?'Đang huấn luyện…':'Nhấn "▶ Huấn luyện" để bắt đầu',rx,y0+30);}
-  else if(S.x==='shift'){for(var s=0;s<4;s++){var y=y0+8+s*66; ctx.font=f(11.5,700); ctx.fillStyle=C.text; ctx.textAlign='left'; ctx.fillText(s+'칸 옮김',rx,y+10);
+  else if(S.x==='shift'){for(var s=0;s<4;s++){var y=y0+8+s*66; ctx.font=f(11.5,700); ctx.fillStyle=C.text; ctx.textAlign='left'; ctx.fillText(s+'ô dịch',rx,y+10);
       [['MLP',B.res.M[s],C.eye],['CNN',B.res.C[s],C.gfp]].forEach(function(r,i){var yy=y+18+i*20; ctx.fillStyle=C.panel2; ctx.fillRect(rx+36,yy,rw-90,15); ctx.fillStyle=r[2]; ctx.fillRect(rx+36,yy,(rw-90)*r[1],15); ctx.font=f(10.5); ctx.fillStyle=C.muted; ctx.fillText(r[0],rx,yy+12); ctx.fillStyle=C.text; ctx.fillText(U.pct(r[1]),rx+rw-50,yy+12);});}}
   else {var base=D3.R.ready?D3.R.shift:null; [['MLP',C.eye,base?base.M[0]:null,B.res.M],['CNN',C.gfp,base?base.C[0]:null,B.res.C]].forEach(function(r,i){var y=y0+16+i*110;
       ctx.font=f(12,700); ctx.fillStyle=r[1]; ctx.textAlign='left'; ctx.fillText(r[0],rx,y);
@@ -1832,7 +1832,7 @@ function draw(){var H=360, W=U.fit(cv,H), ctx=cv.getContext('2d'); ctx.clearRect
 function ui(){var k=[[B.ep+' / '+D3.EP,'Epoch'],[B.M.nparam.toLocaleString(),'Tham số MLP','r'],[B.C.nparam.toLocaleString(),'Tham số CNN','g']], s;
   if(!B.done){ if(B.ep===0) s='<p class="m">Hai mô hình được huấn luyện trên cùng 120 ảnh huấn luyện theo cùng một thứ tự. Nhấn "▶ Huấn luyện" để vẽ đường độ chính xác kiểm tra theo từng epoch.</p>'; else s='<p class="a">Đang huấn luyện. Hiện tại độ chính xác kiểm tra của MLP là '+U.pct(B.aM[B.aM.length-1])+', CNN '+U.pct(B.aC[B.aC.length-1])+'.</p>';}
   else if(S.x==='shift'){var M=B.res.M, Cc=B.res.C; k.push([U.pct(M[0])+' → '+U.pct(M[2]),'MLP · 0 → 2 ô','r']); k.push([U.pct(Cc[0])+' → '+U.pct(Cc[2]),'CNN · 0 → 2 ô','g']);
-    s='<p class="'+(M[0]>Cc[0]?'r':'g')+'"><b>Hình giữa:</b> '+(M[0]>Cc[0]?'MLP('+U.pct(M[0])+') cao hơn CNN ('+U.pct(Cc[0])+') cao hơn. Khi vị trí học và kiểm tra giống nhau, MLP "học vẹt vị trí" có thể có lợi thế. CNN có ít tham số hơn '+Math.round(B.M.nparam/B.C.nparam*10)/10+'배 적어 이 작은 데이터에서는 덜 정교하다.':'CNN('+U.pct(Cc[0])+') cao hơn MLP ('+U.pct(M[0])+').')+'</p>'+
+    s='<p class="'+(M[0]>Cc[0]?'r':'g')+'"><b>Hình giữa:</b> '+(M[0]>Cc[0]?'MLP('+U.pct(M[0])+') cao hơn CNN ('+U.pct(Cc[0])+') cao hơn. Khi vị trí học và kiểm tra giống nhau, MLP "học vẹt vị trí" có thể có lợi thế. CNN có ít tham số hơn '+Math.round(B.M.nparam/B.C.nparam*10)/10+'lần ít hơn nên kém tinh vi hơn trên tập dữ liệu nhỏ này.':'CNN('+U.pct(Cc[0])+') cao hơn MLP ('+U.pct(M[0])+').')+'</p>'+
       '<p class="g"><b>Hình đã dịch:</b> Khi dịch 2 ô, MLP '+U.pct(M[2])+(M[2]<1/3?'(thấp hơn đoán mò)':'')+', CNN '+U.pct(Cc[2])+'. Với 3 ô, MLP '+U.pct(M[3])+', CNN '+U.pct(Cc[3])+'. CNN <b>ít dao động hơn một chút</b> nhưng vẫn giảm. Đây không phải là bất biến dịch chuyển hoàn toàn.'+(M[1]>Cc[1]?' Với dịch 1 ô, MLP ('+U.pct(M[1])+') cao hơn CNN ('+U.pct(Cc[1])+') cao hơn một chút.':'')+'</p>';}
   else {var base=D3.R.ready?D3.R.shift:null; k.push([(base?U.pct(base.M[0])+' → ':'')+U.pct(B.res.M),'MLP · trước → sau khi xáo','r']); k.push([(base?U.pct(base.C[0])+' → ':'')+U.pct(B.res.C),'CNN · trước → sau khi xáo','g']);
     s='<p class="a">Điều kiện: hai mô hình được huấn luyện từ đầu bằng ảnh huấn luyện đã xáo trộn theo cùng quy tắc, và kiểm tra bằng ảnh kiểm tra xáo trộn theo cùng quy tắc.</p><p class="'+(base&&Math.abs(B.res.M-base.M[0])<0.05?'r':'a')+'">MLP sau khi xáo trộn '+U.pct(B.res.M)+(base?'(trước khi xáo '+U.pct(base.M[0])+')':'')+'), gần như không đổi vì nó không dùng quan hệ vị trí ngay từ đầu.</p><p class="g">CNN giảm xuống '+U.pct(B.res.C)+(base?'(trước khi xáo '+U.pct(base.C[0])+')':'')+'. Khi giả định "các điểm ảnh gần nhau có liên quan" bị phá vỡ, ưu điểm của CNN cũng biến mất. Đây là lý do CNN mạnh trên dữ liệu thỏa giả định đó (ảnh, phổ âm thanh).</p>';}
@@ -1955,7 +1955,7 @@ Gloss(GL,{scope:'section.level, header.hero, footer',skip:['mcard','codepanel','
 </script>
 <div class="lang-pick" id="langPick"><button type="button" aria-haspopup="true" aria-expanded="false" aria-label="Ngôn ngữ: Tiếng Việt"><span aria-hidden="true">🌐</span>Tiếng Việt</button><ul hidden><li><a href="3-3_image_cnn.html" hreflang="ko" lang="ko" data-l="ko" aria-current="true">한국어</a></li><li><a href="en/3-3_image_cnn.html" hreflang="en" lang="en" data-l="en">English</a></li><li><a href="zh/3-3_image_cnn.html" hreflang="zh-CN" lang="zh-CN" data-l="zh">中文</a></li><li><a href="ja/3-3_image_cnn.html" hreflang="ja" lang="ja" data-l="ja">日本語</a></li><li><a href="uz/3-3_image_cnn.html" hreflang="uz" lang="uz" data-l="uz">Oʻzbekcha</a></li><li><a href="ru/3-3_image_cnn.html" hreflang="ru" lang="ru" data-l="ru">Русский</a></li><li><a href="vi/3-3_image_cnn.html" hreflang="vi" lang="vi" data-l="vi">Tiếng Việt</a></li></ul></div><script>(function(){var p=document.getElementById("langPick"),b=p.querySelector("button"),u=p.querySelector("ul");function t(o){u.hidden=!o;b.setAttribute("aria-expanded",o?"true":"false");}b.addEventListener("click",function(e){e.stopPropagation();t(u.hidden);});document.addEventListener("click",function(){t(false);});document.addEventListener("keydown",function(e){if(e.key==="Escape")t(false);});function go(l,h,e){try{localStorage.setItem("amr-lang",l);}catch(x){}if(location.hash){if(e)e.preventDefault();location.href=h+location.hash;}else if(!e){location.href=h;}}document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest(".lang-pick a[data-l],.lang-bar a[data-l]");if(a)go(a.getAttribute("data-l"),a.getAttribute("href"),e);});Array.prototype.forEach.call(document.querySelectorAll(".lang-nav select"),function(sel){sel.addEventListener("change",function(){var o=sel.options[sel.selectedIndex];go(o.getAttribute("data-l"),o.value,null);});});})();</script>
 <!-- lab-kg:script -->
-<script src="../kg/kgx.js"></script>
+<script src="../kg/kgx.vi.js"></script>
 <!-- /lab-kg:script -->
 </body>
 </html>

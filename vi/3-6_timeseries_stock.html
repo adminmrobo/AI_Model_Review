@@ -395,7 +395,7 @@ footer p{max-width:none}
 <meta name="dcterms.isPartOf" content="AI Model Review — Deep Learning A to Z từ phòng thí nghiệm Ruồi giấm">
 <!-- /lab-kg:head -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans",system-ui,sans-serif}</style>
-</head>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
 <body>
 
 <nav class="top" aria-label="Mục lục trang này">
@@ -1198,15 +1198,15 @@ function draw(){var H=320, W=U.fit(cv,H), ctx=cv.getContext('2d'); ctx.clearRect
   ctx.fillStyle=U.rgba(C.gfp,.18); ctx.fillRect(wx,y0,S.L*bw,h); ctx.strokeStyle=C.gfp; ctx.strokeRect(wx,y0,S.L*bw,h);
   ctx.fillStyle=U.rgba(C.amber,.35); ctx.fillRect(x0+k*bw,y0,Math.max(2,bw),h);
   ctx.font=f(10); ctx.fillStyle=C.muted; ctx.textAlign='left'; ctx.fillText(TS.DATES[0],x0,y0+h+14); ctx.textAlign='right'; ctx.fillText(TS.DATES[TS.DATES.length-1],x0+w,y0+h+14);
-  var R=TS.R, ry=y0+h+40; ctx.font=f(11.5,700); ctx.textAlign='left'; ctx.fillStyle=C.gfp; ctx.fillText('입력 (지난 '+S.L+'ngày lợi nhuận, %)',x0,ry);
+  var R=TS.R, ry=y0+h+40; ctx.font=f(11.5,700); ctx.textAlign='left'; ctx.fillStyle=C.gfp; ctx.fillText('Đầu vào ( '+S.L+'ngày lợi nhuận, %)',x0,ry);
   var show=Math.min(S.L,10); for(var i=0;i<show;i++){var v=R[k-S.L+i+(S.L-show)]; U.rrect(ctx,x0+i*62,ry+8,56,26,5); ctx.fillStyle=U.rgba(C.gfp,.15); ctx.fill(); ctx.font=f(11); ctx.fillStyle=C.text; ctx.textAlign='center'; ctx.fillText((v>=0?'+':'')+v.toFixed(2),x0+i*62+28,ry+26);}
-  if(S.L>show){ctx.fillStyle=C.muted; ctx.textAlign='left'; ctx.fillText('… trước '+(S.L-show)+'개 더',x0+show*62,ry+26);}
+  if(S.L>show){ctx.fillStyle=C.muted; ctx.textAlign='left'; ctx.fillText('… trước '+(S.L-show)+'ngày trước',x0+show*62,ry+26);}
   var tx=x0+Math.min(S.L,10)*62+(S.L>show?80:20); ctx.font=f(11.5,700); ctx.fillStyle=C.amber; ctx.textAlign='left'; ctx.fillText('→ đáp án (ngày kế tiếp)',tx,ry); U.rrect(ctx,tx,ry+8,70,26,5); ctx.fillStyle=U.rgba(C.amber,.2); ctx.fill(); ctx.font=f(11,700); ctx.fillStyle=C.text; ctx.textAlign='center'; ctx.fillText((R[k]>=0?'+':'')+R[k].toFixed(2),tx+35,ry+26);
   ctx.font=f(10.5); ctx.fillStyle=C.muted; ctx.textAlign='left'; ctx.fillText(TS.DATES[k+1]+' lợi nhuận của bài toán dự đoán một',tx+80,ry+26);
   stamp(ctx,W,'Dữ liệu thật · giá đóng cửa AAPL đã điều chỉnh cổ tức');}
 function ui(){var n=TS.R.length-S.L;
-  U.kpis($('kA'),[['506 ngày','số giá'],['505 số','số lợi nhuận theo ngày'],[n+'cái','cặp (đầu vào, đáp án) được tạo (cửa sổ '+S.L+'일)','g'],['200 mẫu','200 cặp cuối cùng = đoạn thử nghiệm','a']]);
-  $('insA').innerHTML=S.v==='price'?'<p class="a">Giá quanh mức 130 USD năm 2015 rồi giảm xuống quanh 90 USD năm 2016 và lại tăng. Mức giá cứ thay đổi, nên khoảng giá trị con số khi học và khi thử nghiệm khác nhau. Hãy chuyển sang lợi nhuận.</p>':'<p class="g">Lợi nhuận dao động lên xuống quanh 0. Khi dịch cửa sổ '+S.L+'Khi dịch chuyển cửa sổ từng ngày một, sẽ có '+S.L+', 1 đáp án) có '+n+'개 생긴다. 쌍들은 서로 '+(S.L-1)+'일씩 겹친다. 그래서 쌍을 무작위로 섞어 학습·시험을 나누면 거의 같은 날이 양쪽에 들어간다(섹션 5).</p>';
+  U.kpis($('kA'),[['506 ngày','số giá'],['505 số','số lợi nhuận theo ngày'],[n+'cái','cặp (đầu vào, đáp án) được tạo (cửa sổ '+S.L+'ngày)','g'],['200 mẫu','200 cặp cuối cùng = đoạn thử nghiệm','a']]);
+  $('insA').innerHTML=S.v==='price'?'<p class="a">Giá quanh mức 130 USD năm 2015 rồi giảm xuống quanh 90 USD năm 2016 và lại tăng. Mức giá cứ thay đổi, nên khoảng giá trị con số khi học và khi thử nghiệm khác nhau. Hãy chuyển sang lợi nhuận.</p>':'<p class="g">Lợi nhuận dao động lên xuống quanh 0. Khi dịch cửa sổ '+S.L+'Khi dịch chuyển cửa sổ từng ngày một, sẽ có '+S.L+', 1 đáp án) có '+n+'cặp được tạo ra. Các cặp chồng lấn nhau '+(S.L-1)+'ngày. Vì vậy nếu xáo trộn cặp rồi chia huấn luyện·kiểm tra, gần như cùng một ngày sẽ nằm ở cả hai bên (mục 5).</p>';
   U.playBtn($('aPlay'),S.run);}
 PX.add(cv,function(dt){ if(!S.run) return; S.t+=dt; draw();});
 U.seg('#window [data-av]','data-av',function(v){S.v=v; ui(); draw();});
@@ -1224,13 +1224,13 @@ function draw(){var H=280, W=U.fit(cv,H), ctx=cv.getContext('2d'); ctx.clearRect
   var x0=60, w=W-100, y0=30, h=200, band=1.96/Math.sqrt(TS.R.length), mid=y0+h/2, sc=h/2/0.3, grow=S.run?Math.min(1,S.t/1.5):1;
   ctx.fillStyle=U.rgba(C.muted,.15); ctx.fillRect(x0,mid-band*sc,w,2*band*sc);
   ctx.strokeStyle=C.rule; ctx.beginPath(); ctx.moveTo(x0,mid); ctx.lineTo(x0+w,mid); ctx.stroke();
-  for(var k=1;k<=10;k++){var a=acf(series(),k)*grow, x=x0+(k-0.5)/10*w, bh=a*sc; ctx.fillStyle=Math.abs(a/grow)>band?C.amber:U.rgba(C.info,.7); ctx.fillRect(x-14,mid-Math.max(bh,0),28,Math.abs(bh)); ctx.font=f(10); ctx.fillStyle=C.muted; ctx.textAlign='center'; ctx.fillText(k+'일',x,y0+h+16); ctx.fillStyle=C.text; ctx.fillText((a/grow).toFixed(3),x,a>=0?mid-bh-6:mid-bh+14);}
+  for(var k=1;k<=10;k++){var a=acf(series(),k)*grow, x=x0+(k-0.5)/10*w, bh=a*sc; ctx.fillStyle=Math.abs(a/grow)>band?C.amber:U.rgba(C.info,.7); ctx.fillRect(x-14,mid-Math.max(bh,0),28,Math.abs(bh)); ctx.font=f(10); ctx.fillStyle=C.muted; ctx.textAlign='center'; ctx.fillText(k+'ngày',x,y0+h+16); ctx.fillStyle=C.text; ctx.fillText((a/grow).toFixed(3),x,a>=0?mid-bh-6:mid-bh+14);}
   ctx.font=f(10); ctx.fillStyle=C.muted; ctx.textAlign='right'; ctx.fillText('+0.3',x0-6,y0+8); ctx.fillText('0',x0-6,mid+4); ctx.fillText('−0.3',x0-6,y0+h);
   ctx.textAlign='left'; ctx.fillText('Dải xám: phạm vi có thể xuất hiện ngẫu nhiên dù không có quan hệ nào (±1.96/√n = ±'+band.toFixed(3)+')',x0,16);
   stamp(ctx,W,'Tính từ dữ liệu thật');}
 function ui(){var x=series(), band=1.96/Math.sqrt(TS.R.length), out=0, a1=acf(x,1); for(var k=1;k<=10;k++) if(Math.abs(acf(x,k))>band) out++;
   U.kpis($('kH'),[[a1.toFixed(3),'tự tương quan trễ 1 ngày',Math.abs(a1)>band?'a':'r'],[out+' / 10','Số độ trễ vượt ra ngoài dải',out>2?'g':'r'],[band.toFixed(3),'Dải ngẫu nhiên (±)']]);
-  $('insH').innerHTML=S.v==='ret'?'<p class="r">Tương quan giữa lợi nhuận hôm qua và hôm nay là '+a1.toFixed(3)+'. Trong 10 độ trễ, chỉ '+out+'개만 우연 범위를 벗어난다. 과거 수익률만으로 내일의 <b>방향</b>을 맞힐 단서가 거의 없다는 뜻이다. 많은 사람이 같은 정보를 보고 거래하므로 쉽게 보이는 규칙은 가격에 금방 반영된다. 이 단서의 빈약함이 섹션 6 결과의 배경이다.</p>':'<p class="g">Còn <b>độ lớn</b> (giá trị tuyệt đối) của lợi suất thì khác. Sau một ngày biến động mạnh thường có các ngày biến động mạnh tiếp nối, nên trong 10 độ trễ, '+out+'개가 우연 범위를 벗어난다. 적어도 이 데이터에서는 방향보다 변동의 크기에 단서가 더 많다. 코드 2의 도전 과제에서 직접 확인해 볼 수 있다.</p>';}
+  $('insH').innerHTML=S.v==='ret'?'<p class="r">Tương quan giữa lợi nhuận hôm qua và hôm nay là '+a1.toFixed(3)+'. Trong 10 độ trễ, chỉ '+out+'cái nằm ngoài khoảng ngẫu nhiên. Nghĩa là gần như không có manh mối để đoán <b>chiều</b> ngày mai chỉ từ lợi suất quá khứ. Nhiều người cùng xem thông tin này để giao dịch, nên quy luật dễ thấy sẽ nhanh chóng phản ánh vào giá. Sự nghèo nàn của manh mối này là bối cảnh của kết quả ở mục 6.</p>':'<p class="g">Còn <b>độ lớn</b> (giá trị tuyệt đối) của lợi suất thì khác. Sau một ngày biến động mạnh thường có các ngày biến động mạnh tiếp nối, nên trong 10 độ trễ, '+out+'trường hợp vượt khoảng ngẫu nhiên. Ít nhất trong dữ liệu này, manh mối nằm ở độ lớn biến động nhiều hơn là chiều. Bạn có thể kiểm chứng điều này trong thử thách ở mã 2.</p>';}
 PX.add(cv,function(dt){ if(!S.run||S.t>1.6) return; S.t+=dt; draw();});
 U.seg('#hope [data-hv]','data-hv',function(v){S.v=v; S.t=0; ui(); draw();});
 ui(); draw(); U.onResize(draw);
@@ -1288,7 +1288,7 @@ function ui(){$('costG').style.display=S.t==='cost'?'':'none'; var k, s;
   else if(S.t==='regime'){k=[[trainBH.toFixed(1)+'%','Lợi nhuận lũy kế đoạn học (khoảng 15 tháng)','r'],['+'+bh.toFixed(1)+'%','Lợi nhuận lũy kế đoạn thử nghiệm (200 ngày)','g']];
     s='<p class="a">Đoạn học giá giảm mạnh, đoạn thử nghiệm tăng mạnh. Đường cơ sở "trung bình lợi nhuận quá khứ" thấy trung bình âm trên đoạn học nên giữ tiền mặt suốt đoạn thử nghiệm (lũy kế 0%). Khi tính chất thị trường thay đổi, quy tắc học từ quá khứ không còn đúng. Đây là thay đổi cấu trúc, và là một lý do cần học lại liên tục theo kiểu walk-forward.</p>';}
   else {var e=TS.evaluate(W5.P.ridge,yt,S.cost), e0=TS.evaluate(W5.P.ridge,yt,0); k=[[e.trades+'lần','Số lần đổi giữ ↔ tiền mặt'],[(e0.pnl>=0?'+':'')+e0.pnl.toFixed(2)+'%','Lũy kế chiến lược với chi phí 0%','m'],[(e.pnl>=0?'+':'')+e.pnl.toFixed(2)+'%','Chi phí '+S.cost+'%',e.pnl<bh?'r':'g'],['+'+(bh-S.cost).toFixed(2)+'%','Mua và giữ (đã tính chi phí mua một lần)','a']];
-    s='<p class="'+(e.pnl<bh?'r':'g')+'">Chiến lược mô hình tuyến tính trong 200 ngày đã mua bán '+e.trades+'번 사고팔았다. 비용이 없으면 '+e0.pnl.toFixed(2)+'%, nhưng mỗi lần trừ '+S.cost+'% thì còn '+e.pnl.toFixed(2)+'%. Cần so với cứ giữ ('+(bh-S.cost).toFixed(2)+'%). Chiến lược giao dịch càng nhiều, chi phí càng bào mòn. Chi phí thực tế ngoài phí giao dịch còn có thuế và chênh lệch giá mua bán.</p>';}
+    s='<p class="'+(e.pnl<bh?'r':'g')+'">Chiến lược mô hình tuyến tính trong 200 ngày đã mua bán '+e.trades+'lần mua bán. Nếu không có chi phí, '+e0.pnl.toFixed(2)+'%, nhưng mỗi lần trừ '+S.cost+'% thì còn '+e.pnl.toFixed(2)+'%. Cần so với cứ giữ ('+(bh-S.cost).toFixed(2)+'%). Chiến lược giao dịch càng nhiều, chi phí càng bào mòn. Chi phí thực tế ngoài phí giao dịch còn có thuế và chênh lệch giá mua bán.</p>';}
   U.kpis($('kT'),k); $('insT').innerHTML=s;}
 U.seg('#traps [data-tt]','data-tt',function(v){S.t=v; ui(); draw();});
 U.seg('#traps [data-tc]','data-tc',function(v){S.cost=+v; ui(); draw();});
@@ -1303,7 +1303,7 @@ function draw(){var H=300, W=U.fit(cv,H), ctx=cv.getContext('2d'); ctx.clearRect
   function X(i){return x0+i/N*w}
   if(S.m==='wf'){var act=Math.floor(S.t*1.5)%rows;
     for(var r=0;r<rows;r++){var s=st+r*20, y=30+r*(rh+4), on=r===act; ctx.fillStyle=U.rgba(C.info,on?.75:.3); ctx.fillRect(X(0),y,X(s)-X(0),rh); ctx.fillStyle=U.rgba(C.amber,on?.95:.35); ctx.fillRect(X(s),y,X(Math.min(s+20,N))-X(s),rh);
-      ctx.font=f(10); ctx.fillStyle=on?C.text:C.muted; ctx.textAlign='left'; ctx.fillText('học '+s+'개 → 예측 20개',X(N)+6>W-60?X(s)-140:X(N)+6,y+14);}
+      ctx.font=f(10); ctx.fillStyle=on?C.text:C.muted; ctx.textAlign='left'; ctx.fillText('học '+s+'lần → dự đoán 20 lần',X(N)+6>W-60?X(s)-140:X(N)+6,y+14);}
     ctx.font=f(11,700); ctx.textAlign='left'; ctx.fillStyle=C.info; ctx.fillText('■ Học (quá khứ)',x0,H-14); ctx.fillStyle=C.amber; ctx.fillText('■ Dự đoán (20 ngày kế tiếp)',x0+110,H-14);}
   else {var r2=U.rng(5); ctx.font=f(11,700); ctx.fillStyle=C.text; ctx.textAlign='left'; ctx.fillText('Xáo trộn cặp ngẫu nhiên: 80% để học, 20% để thử nghiệm',x0,24);
     for(var i=0;i<N;i++){var test=r2()<0.2; ctx.fillStyle=test?C.amber:U.rgba(C.info,.6); ctx.fillRect(X(i),40,Math.max(1,w/N),60);}
@@ -1338,7 +1338,7 @@ function draw(){var H=300, W=U.fit(cv,H), ctx=cv.getContext('2d'); ctx.clearRect
   stamp(ctx,W,'Dữ liệu thật · walk-forward');}
 function ui(){$('kTable').innerHTML='<thead><tr><th>Mô hình</th><th>Sai số dự đoán RMSE</th><th>Trúng hướng</th><th>Lũy kế chiến lược (đã tính chi phí)</th><th>Số lần giao dịch</th></tr></thead><tbody>'+M.map(function(m){return '<tr><td><b>'+m[0]+'</b></td><td>'+m[1].rmse.toFixed(3)+'%</td><td>'+(m[1].hit*100).toFixed(1)+'%</td><td>'+(m[1].pnl>=0?'+':'')+m[1].pnl.toFixed(2)+'%</td><td>'+m[1].trades+'</td></tr>'}).join('')+'<tr><td><b>Mua và giữ nguyên</b></td><td>—</td><td>—</td><td>+'+bh.toFixed(2)+'% (trước chi phí mua)</td><td>1</td></tr></tbody>';
   var best=M.reduce(function(a,m){return m[1].rmse<a[1].rmse?m:a});
-  $('insK').innerHTML='<p class="r">Sai số dự đoán nhỏ nhất là '+best[0]+'('+best[1].rmse.toFixed(3)+'%). Mô hình tuyến tính là '+M[2][1].rmse.toFixed(3)+'%, LSTM là '+M.slice(3).map(function(m){return m[1].rmse.toFixed(3)+'%'}).join('·')+'로 기준선보다 나빴다. 방향 적중도 50% 안팎이다. 전략 수익은 모두 그냥 들고 있기(+'+bh.toFixed(1)+'%).</p><p class="a">Kết quả này có nghĩa là "với dữ liệu, tín hiệu và thiết lập này, không thắng được đường cơ sở". Không có nghĩa mạng nơ-ron vô dụng (xem ví dụ mục 3). Nhưng với mọi mô hình, trước hết phải kiểm tra xem có thắng khi so với đường cơ sở bằng cùng thước đo hay không. Đây là ví dụ giáo dục, không phải lời khuyên đầu tư.</p>';}
+  $('insK').innerHTML='<p class="r">Sai số dự đoán nhỏ nhất là '+best[0]+'('+best[1].rmse.toFixed(3)+'%). Mô hình tuyến tính là '+M[2][1].rmse.toFixed(3)+'%, LSTM là '+M.slice(3).map(function(m){return m[1].rmse.toFixed(3)+'%'}).join('·')+'nên kém hơn đường cơ sở. Tỷ lệ trúng chiều chỉ quanh 50%. Lợi nhuận chiến lược đều thấp hơn chiến lược giữ nguyên (+'+bh.toFixed(1)+'%).</p><p class="a">Kết quả này có nghĩa là "với dữ liệu, tín hiệu và thiết lập này, không thắng được đường cơ sở". Không có nghĩa mạng nơ-ron vô dụng (xem ví dụ mục 3). Nhưng với mọi mô hình, trước hết phải kiểm tra xem có thắng khi so với đường cơ sở bằng cùng thước đo hay không. Đây là ví dụ giáo dục, không phải lời khuyên đầu tư.</p>';}
 U.seg('#compare [data-kv]','data-kv',function(v){S.v=v; draw();});
 ui(); draw(); U.onResize(draw);
 window.__K=M.map(function(m){return [m[0],m[1].rmse,m[1].hit,m[1].pnl,m[1].trades]});
@@ -1419,7 +1419,7 @@ Gloss(GL,{scope:'section.level, header.hero, footer',skip:['mcard','codepanel','
 </script>
 <div class="lang-pick" id="langPick"><button type="button" aria-haspopup="true" aria-expanded="false" aria-label="Ngôn ngữ: Tiếng Việt"><span aria-hidden="true">🌐</span>Tiếng Việt</button><ul hidden><li><a href="3-6_timeseries_stock.html" hreflang="ko" lang="ko" data-l="ko" aria-current="true">한국어</a></li><li><a href="en/3-6_timeseries_stock.html" hreflang="en" lang="en" data-l="en">English</a></li><li><a href="zh/3-6_timeseries_stock.html" hreflang="zh-CN" lang="zh-CN" data-l="zh">中文</a></li><li><a href="ja/3-6_timeseries_stock.html" hreflang="ja" lang="ja" data-l="ja">日本語</a></li><li><a href="uz/3-6_timeseries_stock.html" hreflang="uz" lang="uz" data-l="uz">Oʻzbekcha</a></li><li><a href="ru/3-6_timeseries_stock.html" hreflang="ru" lang="ru" data-l="ru">Русский</a></li><li><a href="vi/3-6_timeseries_stock.html" hreflang="vi" lang="vi" data-l="vi">Tiếng Việt</a></li></ul></div><script>(function(){var p=document.getElementById("langPick"),b=p.querySelector("button"),u=p.querySelector("ul");function t(o){u.hidden=!o;b.setAttribute("aria-expanded",o?"true":"false");}b.addEventListener("click",function(e){e.stopPropagation();t(u.hidden);});document.addEventListener("click",function(){t(false);});document.addEventListener("keydown",function(e){if(e.key==="Escape")t(false);});function go(l,h,e){try{localStorage.setItem("amr-lang",l);}catch(x){}if(location.hash){if(e)e.preventDefault();location.href=h+location.hash;}else if(!e){location.href=h;}}document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest(".lang-pick a[data-l],.lang-bar a[data-l]");if(a)go(a.getAttribute("data-l"),a.getAttribute("href"),e);});Array.prototype.forEach.call(document.querySelectorAll(".lang-nav select"),function(sel){sel.addEventListener("change",function(){var o=sel.options[sel.selectedIndex];go(o.getAttribute("data-l"),o.value,null);});});})();</script>
 <!-- lab-kg:script -->
-<script src="../kg/kgx.js"></script>
+<script src="../kg/kgx.vi.js"></script>
 <!-- /lab-kg:script -->
 </body>
 </html>
