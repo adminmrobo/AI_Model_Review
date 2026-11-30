@@ -2,39 +2,75 @@
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex"><title>404</title><!-- ahnboat-i18n-404 -->
 <style>
-body{margin:0;background:#fff;color:#1d2330;font:16px/1.6 system-ui,-apple-system,"Segoe UI","Noto Sans KR",sans-serif}
-main{max-width:560px;margin:12vh auto 0;padding:0 20px}
-h1{font-size:22px;margin:0 0 10px}p{margin:0 0 18px;color:#4a5568}
-a.b{display:block;padding:12px 16px;margin:0 0 10px;border:1px solid #d6dbe4;border-radius:10px;color:#1d4ed8;text-decoration:none;overflow-wrap:anywhere}
-a.b:hover{background:#f3f6fb}
+:root{--ink:#4a5d78;--txt:#3b4250;--sub:#8a93a3;--link:#2f63a8}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--txt);font:17px/1.55 system-ui,-apple-system,"Segoe UI","Noto Sans KR","Noto Sans",sans-serif}
+main{min-height:100vh;display:flex;align-items:center;justify-content:center;gap:5vw;padding:40px 24px;flex-wrap:wrap}
+.scene{width:min(600px,92vw)}
+.scene img{display:block;width:100%;height:auto;image-rendering:auto;animation:bob 3s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.txt{max-width:440px}
+.big{font:800 clamp(96px,17vw,190px)/.9 system-ui,"Segoe UI",sans-serif;color:var(--ink);letter-spacing:-.02em;margin:0 0 18px}
+h1{font-size:clamp(20px,2.6vw,27px);font-weight:600;margin:0}
+.sub{color:var(--sub);margin:2px 0 22px}
+.lead{margin:0 0 8px}
+.links a{display:block;color:var(--link);font-size:clamp(18px,2.2vw,23px);text-decoration:none;margin:2px 0;overflow-wrap:anywhere}
+.links a:hover{text-decoration:underline}
+.guide{display:flex;align-items:flex-end;gap:12px;margin-top:18px}
+.guide img{width:84px;image-rendering:pixelated}
+.guide span{font-size:14px;color:var(--sub);background:#f4f6fa;border-radius:12px;padding:8px 12px}
+@media (max-width:720px){main{gap:8px;padding-top:24px;align-content:flex-start}}
+@media (prefers-reduced-motion:reduce){.scene img{animation:none}}
 </style></head><body><main>
-<h1 id="h">이 페이지를 찾을 수 없습니다</h1>
-<p id="m"></p>
-<div id="links"></div>
+<div class="scene" aria-hidden="true">
+  <img src="https://adminmrobo.github.io/ahnboat_lab_cover_status/assets/404/scene.webp" alt="" onerror="this.parentNode.remove()">
+</div>
+<div class="txt">
+  <p class="big">404</p>
+  <h1 id="h"></h1>
+  <p class="sub" id="s"></p>
+  <p class="lead" id="l"></p>
+  <div class="links" id="links"></div>
+  <div class="guide"><span id="g"></span></div>
+</div>
 </main>
 <script>
 (function(){
+  // [제목(언어판 없음), 제목(주소 없음), 보조, 안내, 한국어 원본, 그 언어 목차, 처음으로, 말풍선]
   var T={
-    ko:['이 페이지를 찾을 수 없습니다','주소가 바뀌었거나 아직 없는 쪽입니다.','한국어 원본 보기','처음으로'],
-    en:['This page is not available in English yet','The original Korean page is available. You can also go to the English contents.','View the Korean original','English contents'],
-    zh:['此页面暂无中文版','可以查看韩文原文，或前往中文目录。','查看韩文原文','中文目录'],
-    ja:['このページの日本語版はまだありません','韓国語の原文をご覧いただくか、日本語の目次へお進みください。','韓国語の原文を見る','日本語の目次'],
-    ru:['Эта страница пока не переведена на русский','Можно открыть корейский оригинал или перейти к русскому оглавлению.','Открыть корейский оригинал','Русское оглавление'],
-    uz:['Bu sahifaning oʻzbekcha tarjimasi hali yoʻq','Koreyscha asl nusxani koʻrishingiz yoki oʻzbekcha mundarijaga oʻtishingiz mumkin.','Koreyscha asl nusxani koʻrish','Oʻzbekcha mundarija'],
-    vi:['Trang này chưa có bản tiếng Việt','Bạn có thể xem bản gốc tiếng Hàn hoặc chuyển đến mục lục tiếng Việt.','Xem bản gốc tiếng Hàn','Mục lục tiếng Việt']
+    ko:['앗! 이 쪽은 아직 비어 있어요','앗! 이 주소에는 아무것도 없어요','(주소가 틀렸을 수도 있고… 저희가 아직 못 만들었을 수도 있어요)','…어느 쪽이든, 여기로 가 보세요','한국어 원본 보기','목차로 가기','처음으로 가기','— 인턴 시아가 길을 알려 드려요'],
+    en:['Oops! This page isn’t in English yet','Oops! There’s nothing at this address','(Maybe the address is wrong… or maybe we haven’t translated it yet)','…either way, try one of these','View the Korean original','Go to the English contents','Go to the start','— Intern Sia will show you the way'],
+    zh:['哎呀！这一页还没有中文版','哎呀！这个地址什么都没有','（可能是地址有误……也可能我们还没翻译好）','……不管怎样，试试这里吧','查看韩文原文','前往中文目录','回到首页','— 实习生Sia为您带路'],
+    ja:['あっ！このページの日本語版はまだありません','あっ！このアドレスには何もありません','（アドレスが違うのかもしれませんし…まだ翻訳できていないのかもしれません）','…どちらにしても、こちらへどうぞ','韓国語の原文を見る','日本語の目次へ','最初のページへ','— インターンのシアがご案内します'],
+    ru:['Ой! Этой страницы пока нет на русском','Ой! По этому адресу ничего нет','(Возможно, адрес неверный… а возможно, мы ещё не успели перевести)','…в любом случае попробуйте так','Открыть корейский оригинал','Перейти к русскому оглавлению','На главную','— Стажёрка Сия подскажет дорогу'],
+    uz:['Voy! Bu sahifaning oʻzbekchasi hali yoʻq','Voy! Bu manzilda hech narsa yoʻq','(Balki manzil xato… balki biz hali tarjima qilib ulgurmagandirmiz)','…har holda, mana bularni sinab koʻring','Koreyscha asl nusxani koʻrish','Oʻzbekcha mundarijaga oʻtish','Boshiga qaytish','— Stajyor Sia yoʻl koʻrsatadi'],
+    vi:['Ối! Trang này chưa có bản tiếng Việt','Ối! Địa chỉ này không có gì cả','(Có thể địa chỉ bị sai… hoặc chúng tôi chưa kịp dịch)','…dù sao thì, hãy thử những lối này','Xem bản gốc tiếng Hàn','Đến mục lục tiếng Việt','Về trang đầu','— Thực tập sinh Sia sẽ chỉ đường cho bạn']
   };
   var parts=location.pathname.split('/').filter(Boolean);
   var base=location.hostname.endsWith('github.io')&&parts.length?'/'+parts.shift()+'/':'/';
-  var path=parts.join('/'),L='ko',ko=null,idx=null,m;
-  var LS=['en','zh','ja','ru','uz','vi'];
+  var path=parts.join('/'),L=null,ko=null,idx=null,m,LS=['en','zh','ja','ru','uz','vi'];
   if((m=path.match(/^(.*?)([^\/]+)\.(en|zh|ja|ru|uz|vi)\.html$/))){L=m[3];ko=m[1]+m[2]+'.html';idx='index.'+L+'.html';}
-  else{var segs=path.split('/');for(var i=0;i<segs.length;i++){if(LS.indexOf(segs[i])>=0){L=segs[i];var rest=segs.slice(0,i).concat(segs.slice(i+1));ko=rest.join('/');idx=segs.slice(0,i).concat([L,'index.html']).join('/');break;}}}
+  else{var segs=path.split('/');for(var i=0;i<segs.length;i++){if(LS.indexOf(segs[i])>=0){L=segs[i];ko=segs.slice(0,i).concat(segs.slice(i+1)).join('/');idx=segs.slice(0,i).concat([L,'index.html']).join('/');break;}}}
+  if(!L){var nl=(navigator.language||'ko').slice(0,2);L=T[nl]?nl:'ko';}
   var t=T[L]||T.ko;document.documentElement.lang=L;
-  document.getElementById('h').textContent=t[0];document.getElementById('m').textContent=t[1];
-  var box=document.getElementById('links');
-  function add(href,label,keepKo){var a=document.createElement('a');a.className='b';a.href=base+href;a.textContent=label;
-    if(keepKo)a.addEventListener('click',function(){try{for(var k in localStorage){if(/lang/i.test(k))localStorage.setItem(k,'ko');}sessionStorage.setItem('i18n_stay_ko','1');}catch(e){}});
+  var $=function(id){return document.getElementById(id)};
+  $('h').textContent=ko!==null?t[0]:t[1];$('s').textContent=t[2];$('l').textContent=t[3];$('g').textContent=t[7];
+  var box=$('links');
+  /* 링크는 실제로 있는 주소만 보여 준다. 저장된 언어 설정은 그 강의(한국어 원본 페이지)가 쓰는 키만 바꾼다
+     — 같은 adminmrobo.github.io 의 다른 강의·홈페이지 설정은 건드리지 않는다. */
+  function get(u){return fetch(u,{cache:'no-store'}).then(function(r){return r.ok?r.text():null;}).catch(function(){return null;});}
+  function keysOf(html){var ks={},m,re=/localStorage\.(?:getItem|setItem)\(\s*['"]([^'"]+)['"]/g;
+    while((m=re.exec(html||''))){if(/lang/i.test(m[1]))ks[m[1]]=1;}
+    re=/["']?(?:key|storageKey|STORE|LS_KEY|langStorageKey|KEY)["']?\s*[:=]\s*['"]([^'"]*lang[^'"]*)['"]/g;while((m=re.exec(html||'')))ks[m[1]]=1;
+    return Object.keys(ks);}
+  function add(href,label,keys){var a=document.createElement('a');a.href=base+href;a.textContent='→ '+label;
+    if(keys&&keys.length)a.addEventListener('click',function(){try{keys.forEach(function(k){localStorage.setItem(k,'ko');});}catch(e){}});
     box.appendChild(a);}
-  if(ko!==null){add(ko,t[2],true);if(idx)add(idx,t[3],false);}else{add('',t[3],false);}
+  var jobs=[ko!==null?get(base+ko):Promise.resolve(null), idx?get(base+idx):Promise.resolve(null)];
+  Promise.all(jobs).then(function(r){
+    if(r[0]!==null)add(ko,t[4],keysOf(r[0]));      // 한국어 원본이 실제로 있을 때만
+    if(r[1]!==null)add(idx,t[5],null);              // 그 언어 목차가 있을 때만
+    add('',t[6],null);                               // 강의 처음(언제나)
+  });
 })();
 </script></body></html>
